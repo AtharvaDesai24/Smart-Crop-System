@@ -484,7 +484,3 @@ const seedNestedAdmin = async () => {
 };
 
 
-
-/*pass:Dt6QVzTFxis2yDoW
-username: farmerWB-site
-mongodb+srv://farmerWB-site:Dt6QVzTFxis2yDoW@cluster0.bx0sxz9.mongodb.net/?appName=Cluster0*/
