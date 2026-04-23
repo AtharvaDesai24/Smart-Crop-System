@@ -5,6 +5,7 @@ const port = process.env.PORT || 3000;
 const path = require("path");
 const crypto = require('crypto');
 const session = require("express-session");
+const MongoStore = require('connect-mongo').default;
 const mongoose = require("mongoose");
 const fs = require('fs');
 const papa = require("papaparse");
@@ -13,6 +14,7 @@ const passport = require("passport");
 const LocalStrategy = require('passport-local').Strategy;
 const flash = require("connect-flash");
 const multer = require('multer');
+
 
 // Models
 const db = require("./model/db");
@@ -25,13 +27,15 @@ const CropPricesModel = require("./model/CropPrices");
 const cultcrop = require("./init/cultiCrops");
 
 const WeatherAPIKey = process.env.API_KEY;
-
+const DBURL=process.env.DB_URL;
 // Database Connection
 async function main() {
-    await mongoose.connect(process.env.DB_URL);
+    await mongoose.connect(DBURL);
 }
-main().then(() => {
+main().then(async () => {
     console.log("Connected to MongoDB");
+    //await seedNestedAdmin(); // also call this here
+    app.listen(port, () => console.log("Welcome to farm :)"));
 }).catch((err) => {
     console.log("DB Connection Error:", err);
 });
@@ -46,8 +50,25 @@ app.use(flash());
 app.use(exp.json({ limit: '50mb' }));
 app.use(exp.urlencoded({ limit: '50mb', extended: true }));
 
+
+
+
+//mongo store
+const store = MongoStore.create({
+  mongoUrl: DBURL,
+  crypto: {
+    secret: 'majhasecretString',
+  },
+  touchAfter:24*300,
+});
+
+store.on("error",()=>{
+console.log("Error in mongo desseion store",err);
+});
+
 // --- 1. SESSION CONFIG ---
 const sessionOptions = {
+    store,
     secret: 'majhasecretString',
     resave: false,
     saveUninitialized: false,
@@ -57,6 +78,9 @@ const sessionOptions = {
         httpOnly: true,
     }
 };
+
+
+
 app.use(session(sessionOptions));
 
 // --- 2. PASSPORT INITIALIZATION ---
@@ -408,6 +432,13 @@ let GetWeatherData = async (cityName) => {
 let parseCSV = (fileName) => {
     return new Promise((resolve, reject) => {
         const csvFilePath = path.join(__dirname, `${fileName}.csv`);
+
+        // Check file exists first
+        if (!fs.existsSync(csvFilePath)) {
+            console.error(`CSV not found: ${csvFilePath}`);
+            return resolve([]); // return empty array instead of crashing
+        }
+
         let Data = [];
         const fileStream = fs.createReadStream(csvFilePath);
         const papaStream = papa.parse(papa.NODE_STREAM_INPUT, { header: true, dynamicTyping: true });
@@ -415,6 +446,7 @@ let parseCSV = (fileName) => {
         papaStream.on('data', (row) => Data.push(row));
         papaStream.on('finish', () => resolve(Data));
         papaStream.on('error', (err) => reject(err));
+        fileStream.on('error', (err) => reject(err)); // ← this line was also missing
     });
 };
 
@@ -451,4 +483,8 @@ const seedNestedAdmin = async () => {
     } catch (err) { console.error(err); }
 };
 
-app.listen(port, () => console.log("Welcome to farm :)"));
+
+
+/*pass:Dt6QVzTFxis2yDoW
+username: farmerWB-site
+mongodb+srv://farmerWB-site:Dt6QVzTFxis2yDoW@cluster0.bx0sxz9.mongodb.net/?appName=Cluster0*/

@@ -5,7 +5,7 @@
   "scripts": {
     "start": "node index.js",
     "test": "echo \"Error: no test specified\" && exit 1"
-},
+  },
   "keywords": [
     "farmers"
   ],
@@ -14,6 +14,7 @@
   "description": "",
   "dependencies": {
     "connect-flash": "^0.1.1",
+    "connect-mongo": "^6.0.0",
     "dotenv": "^17.4.2",
     "ejs-mate": "^4.0.0",
     "express": "^5.2.1",
