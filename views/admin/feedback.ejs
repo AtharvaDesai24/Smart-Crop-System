@@ -11,14 +11,12 @@
 <body>
     <nav class="navbar admin-nav">
         <div class="nav-container">
-            <a href="http://localhost:3000/admin" class="logo">
+            <a href="/admin" class="logo">
                 <i class="fas fa-leaf"></i>
                 <span>FarmAssist Admin</span>
             </a>
             
             <div class="nav-user">
-               
-               
                 <div class="user-profile">
                     <img src="https://randomuser.me/api/portraits/men/1.jpg" alt="Admin">
                     <span>Admin</span>
@@ -32,41 +30,31 @@
         <aside class="admin-sidebar">
             <ul class="sidebar-menu">
                 <li>
-                    <a href="http://localhost:3000/admin/dashboard">
+                    <a href="/admin/dashboard">
                         <i class="fas fa-home"></i>
                         <span>Dashboard</span>
                     </a>
                 </li>
                 <li>
-                    <a href="http://localhost:3000/admin/users">
+                    <a href="/admin/users">
                         <i class="fas fa-users"></i>
                         <span>Users</span>
-                        
                     </a>
                 </li>
-                   <!--<li class="active">
-                    <a href="http://localhost:3000/admin/crops">
-                        <i class="fas fa-seedling"></i>
-                        <span>Crops</span>
-                    </a>
-                </li>-->
                 <li>
-                    <a href="http://localhost:3000/admin/markets">
+                    <a href="/admin/markets">
                         <i class="fas fa-chart-line"></i>
                         <span>Market Prices</span>
                     </a>
                 </li>
-            
                 <li class="active">
-                    <a href="http://localhost:3000/admin/feedback">
+                    <a href="/admin/feedback">
                         <i class="fas fa-comment"></i>
                         <span>Feedback</span>
-                        
                     </a>
                 </li>
-                
                 <li class="logout">
-                    <a href="http://localhost:3000/logout">
+                    <a href="/logout">
                         <i class="fas fa-sign-out-alt"></i>
                         <span>Logout</span>
                     </a>
@@ -92,21 +80,21 @@
                     <tbody>
                         <% for(let feedback of feedbacks){ %>
                         <tr>
-                             <form action="/admin/feedback?_method=DELETE" method="post">
                             <td><%= feedback.userName %></td>
-                           
-                             <td><% for(let i=0;i<feedback.rating;i++){ %>⭐<% } %></td>
+                            <td><% for(let i=0; i<feedback.rating; i++){ %>⭐<% } %></td>
                             <td><%= feedback.msg %></td>
                             <td><%= feedback.service %></td>
                             <td><%= feedback.formattedDate %></td>
-                             <input type="text" name="id" value="<%= feedback.id %>" hidden>
                             <td class="admin-actions">
-                                <button class="btn-delete" type="submit"><i class="fas fa-times"></i> Reject</button>
+                                <form action="/admin/feedback?_method=DELETE" method="post" style="display:inline;">
+                                    <input type="hidden" name="id" value="<%= feedback.id %>">
+                                    <button class="btn-delete" type="submit">
+                                        <i class="fas fa-times"></i> Reject
+                                    </button>
+                                </form>
                             </td>
-                            </form>
                         </tr>
                         <% } %>
-                        
                     </tbody>
                 </table>
             </div>
@@ -126,9 +114,9 @@
                 <div class="footer-section">
                     <h4>Quick Links</h4>
                     <ul>
-                        <li><a href="http://localhost:3000/home">Home</a></li>
-                        <li><a href="http://localhost:3000/about">About Us</a></li>
-                        <li><a href="http://localhost:3000/feedback">Feedback</a></li>
+                        <li><a href="/home">Home</a></li>
+                        <li><a href="/about">About Us</a></li>
+                        <li><a href="/feedback">Feedback</a></li>
                     </ul>
                 </div>
                 <div class="footer-section">
@@ -146,9 +134,6 @@
     </footer>
 
     <script>
-        // Feedback Functions
-        
-
         // Global search functionality
         document.getElementById('globalSearch')?.addEventListener('keyup', function(e) {
             if(e.key === 'Enter') {

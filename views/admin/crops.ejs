@@ -49,12 +49,11 @@
 <body>
     <nav class="navbar admin-nav">
         <div class="nav-container">
-            <a href="http://localhost:3000/admin" class="logo">
+            <a href="/admin" class="logo">
                 <i class="fas fa-leaf"></i>
                 <span>FarmAssist Admin</span>
             </a>
             <div class="nav-user">
-            
                 <div class="user-profile">
                     <img src="https://randomuser.me/api/portraits/men/1.jpg" alt="Admin">
                     <span>Admin</span>
@@ -68,44 +67,31 @@
         <aside class="admin-sidebar">
             <ul class="sidebar-menu">
                 <li>
-                    <a href="http://localhost:3000/admin/dashboard">
+                    <a href="/admin/dashboard">
                         <i class="fas fa-home"></i>
                         <span>Dashboard</span>
                     </a>
                 </li>
                 <li>
-                    <a href="http://localhost:3000/admin/users">
+                    <a href="/admin/users">
                         <i class="fas fa-users"></i>
                         <span>Users</span>
-                        
                     </a>
                 </li>
-
-
-
-                <!--<li class="active">
-                    <a href="http://localhost:3000/admin/crops">
-                        <i class="fas fa-seedling"></i>
-                        <span>Crops</span>
-                    </a>
-                </li>-->
-                <li>
-                    <a href="http://localhost:3000/admin/markets">
+                <li class="active">
+                    <a href="/admin/markets">
                         <i class="fas fa-chart-line"></i>
                         <span>Market Prices</span>
                     </a>
                 </li>
-               
-                
                 <li>
-                    <a href="http://localhost:3000/admin/feedback">
+                    <a href="/admin/feedback">
                         <i class="fas fa-comment"></i>
                         <span>Feedback</span>
-                        
                     </a>
                 </li>
                 <li class="logout">
-                    <a href="http://localhost:3000/logout">
+                    <a href="/logout">
                         <i class="fas fa-sign-out-alt"></i>
                         <span>Logout</span>
                     </a>
@@ -167,7 +153,6 @@
         const previewSection = document.getElementById('previewSection');
         const tableBody = document.getElementById('tableBody');
 
-        // Listen for file selection
         fileInput.addEventListener('change', function(e) {
             const file = e.target.files[0];
             if (file) {
@@ -180,10 +165,9 @@
             }
         });
 
-        // Function to turn CSV text into Table Rows
         function parseAndDisplay(data) {
             const lines = data.split('\n');
-            const rows = lines.slice(1); // Skip header row
+            const rows = lines.slice(1); 
             tableBody.innerHTML = '';
             
             rows.forEach(row => {
@@ -207,13 +191,11 @@
                 }
             });
             previewSection.style.display = 'block';
-            // Scroll down to preview automatically
             previewSection.scrollIntoView({ behavior: 'smooth' });
         }
 
         function saveToDatabase() {
             alert("✅ Success! The new prices have been pushed to the live database.");
-            // Reset for next upload
             previewSection.style.display = 'none';
             fileInput.value = '';
         }

@@ -9,31 +9,29 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-    <!-- Navbar -->
     <nav class="navbar">
-              <div class="nav-container">
-            <a href="http://localhost:3000/home" class="logo">
+        <div class="nav-container">
+            <a href="/home" class="logo">
                 <i class="fas fa-leaf"></i>
                 <span>FarmAssist</span>
             </a>
-          <ul class="nav-menu">
-    <li><a href="/home">Home</a></li>
-    <li><a href="/about">About</a></li>
-    <li><a href="/faq">FAQ</a></li>
-    <% if (currUser) { %>
-        <li><a href="/<%= currUser._id %>/dashboard">Dashboard</a></li>
-        <li><a href="/logout">Logout</a></li>
-    <% } else { %>
-        <li><a href="/login" class="login-btn">Login <i class="fas fa-arrow-right"></i></a></li>
-    <% } %>
-</ul>
+            <ul class="nav-menu">
+                <li><a href="/home">Home</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/faq">FAQ</a></li>
+                <% if (currUser) { %>
+                    <li><a href="/<%= currUser._id %>/dashboard">Dashboard</a></li>
+                    <li><a href="/logout">Logout</a></li>
+                <% } else { %>
+                    <li><a href="/login" class="login-btn">Login <i class="fas fa-arrow-right"></i></a></li>
+                <% } %>
+            </ul>
             <div class="hamburger">
                 <i class="fas fa-bars"></i>
             </div>
         </div>
     </nav>
 
-    <!-- Register Section -->
     <section class="login-section">
         <div class="container">
             <div class="login-wrapper">
@@ -48,59 +46,54 @@
                     </div>
                     
                     <form class="login-form" id="registerForm" action="/register" method="POST">
-    <div class="form-group">
-        <i class="fas fa-user"></i>
-        <input type="text" name="fullName" placeholder="Full Name" required>
-    </div>
-    
-    <div class="form-group">
-        <i class="fas fa-envelope"></i>
-        <input type="email" name="email" placeholder="Email Address" required>
-    </div>
-    
-    <div class="form-group">
-        <i class="fas fa-phone"></i>
-        <input type="tel" name="phone" placeholder="Phone Number" required>
-    </div>
-    
-    <div class="form-group">
-        <i class="fas fa-map-marker-alt"></i>
-        <input type="text" name="location" placeholder="Farm Location" required>
-    </div>
-    
-   <div class="form-group">
-    <i class="fas fa-seedling"></i>
-    
-   <select name="cropType" required>
-    <option value="" disabled selected>Current Cultivation Crop</option>
-    
-    <% if (typeof cultcrop !== 'undefined' && cultcrop.length > 0) { %>
-        <% for(let crop of cultcrop) { %>
-            <option value="<%= crop %>"><%= crop %></option>
-        <% } %>
-    <% } %>
-</select>
-
-</div>
-    
-   
-    
-    <div class="form-group">
-        <i class="fas fa-lock"></i>
-        <input type="password" name="password" id="regPassword" placeholder="Password" required>
-        <i class="fas fa-eye toggle-password" id="toggleRegPassword"></i>
-    </div>
-    
-    <div class="form-group">
-        <i class="fas fa-lock"></i>
-        <input type="password" name="confirmPassword" id="confirmPassword" placeholder="Confirm Password" required>
-    </div>
-    
-    <button type="submit" class="btn btn-primary btn-block">Register</button>
-</form>
+                        <div class="form-group">
+                            <i class="fas fa-user"></i>
+                            <input type="text" name="fullName" placeholder="Full Name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" name="email" placeholder="Email Address" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <i class="fas fa-phone"></i>
+                            <input type="tel" name="phone" placeholder="Phone Number" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <input type="text" name="location" placeholder="Farm Location" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <i class="fas fa-seedling"></i>
+                            <select name="cropType" required>
+                                <option value="" disabled selected>Current Cultivation Crop</option>
+                                <% if (typeof cultcrop !== 'undefined' && cultcrop.length > 0) { %>
+                                    <% for(let crop of cultcrop) { %>
+                                        <option value="<%= crop %>"><%= crop %></option>
+                                    <% } %>
+                                <% } %>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" name="password" id="regPassword" placeholder="Password" required>
+                            <i class="fas fa-eye toggle-password" id="toggleRegPassword"></i>
+                        </div>
+                        
+                        <div class="form-group">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" name="confirmPassword" id="confirmPassword" placeholder="Confirm Password" required>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-block">Register</button>
+                    </form>
                     
                     <div class="login-footer">
-                        <p>Already have an account? <a href="http://localhost:3000/login" class="register-link">Login Here</a></p>
+                        <p>Already have an account? <a href="/login" class="register-link">Login Here</a></p>
                     </div>
                 </div>
                 
@@ -125,7 +118,6 @@
         </div>
     </section>
 
-    <!-- Footer -->
     <footer class="footer">
         <div class="container">
             <div class="footer-content">
@@ -143,20 +135,18 @@
                     </div>
                 </div>
                 <div class="footer-section">
-    <h4>Quick Links</h4>
-    <ul>
-        <li><a href="/about">About Us</a></li>
-        <li><a href="/faq">FAQ</a></li>
-        
-        <% if (currUser) { %>
-            <li><a href="/<%= currUser._id %>/feedback">Feedback</a></li>
-        <% } else { %>
-            <li><a href="/login">Feedback (Login Required)</a></li>
-        <% } %>
-        
-        <li><a href="#">Privacy Policy</a></li>
-    </ul>
-</div>
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="/about">About Us</a></li>
+                        <li><a href="/faq">FAQ</a></li>
+                        <% if (currUser) { %>
+                            <li><a href="/<%= currUser._id %>/feedback">Feedback</a></li>
+                        <% } else { %>
+                            <li><a href="/login">Feedback (Login Required)</a></li>
+                        <% } %>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
                 <div class="footer-section">
                     <h4>Services</h4>
                     <ul>
@@ -181,7 +171,7 @@
     </footer>
 
     <script>
-        // Mobile menu toggle
+        // All original scripts kept exactly as provided
         document.querySelector('.hamburger').addEventListener('click', function() {
             document.querySelector('.nav-menu').classList.toggle('active');
             const icon = this.querySelector('i');
@@ -200,7 +190,6 @@
             }
         });
 
-        // Toggle password visibility for registration
         document.getElementById('toggleRegPassword').addEventListener('click', function() {
             const password = document.getElementById('regPassword');
             if(password.type === 'password') {
@@ -214,7 +203,6 @@
             }
         });
 
-        // Simple password match validation
         document.getElementById('registerForm').addEventListener('submit', function(e) {
             const password = document.getElementById('regPassword').value;
             const confirm = document.getElementById('confirmPassword').value;

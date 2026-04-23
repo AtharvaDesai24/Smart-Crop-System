@@ -128,24 +128,23 @@
         .crop-card .crop-change.up { color: #3B6D11; }
         .crop-card .crop-change.down { color: #A32D2D; }
         .weather-widget {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    animation: fadeIn 1s ease-in;
-}
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 1s ease-in;
+        }
 
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(-10px); }
-    to { opacity: 1; transform: translateY(0); }
-}
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
     </style>
 </head>
 <body>
 
-    <!-- Navbar -->
     <nav class="navbar">
         <div class="nav-container">
-            <a href="http://localhost:3000/home" class="logo">
+            <a href="/home" class="logo">
                 <i class="fas fa-leaf"></i>
                 <span>FarmAssist</span>
             </a>
@@ -166,12 +165,11 @@
         </div>
     </nav>
 
-    <!--Temp-->
- <div id="weather-widget" class="weather-widget" style="margin-bottom: 15px; font-weight: 600; color: #3B6D11;">
-    <i class="fas fa-location-dot"></i> <span id="location-name">Detecting location...</span> 
-    <span id="current-temp" style="margin-left: 10px; background: #fff; padding: 4px 10px; border-radius: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">--°C</span>
-</div>
-    <!-- Hero Section -->
+    <div id="weather-widget" class="weather-widget" style="margin-bottom: 15px; font-weight: 600; color: #3B6D11;">
+        <i class="fas fa-location-dot"></i> <span id="location-name">Detecting location...</span> 
+        <span id="current-temp" style="margin-left: 10px; background: #fff; padding: 4px 10px; border-radius: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">--°C</span>
+    </div>
+
     <section class="hero">
         <div class="hero-overlay"></div>
         <div class="hero-content">
@@ -179,13 +177,12 @@
             <h1 class="hero-title">Smart Farming <span class="highlight">Advisory</span> System</h1>
             <p class="hero-subtitle">Get real-time weather insights, intelligent crop suggestions, and market prices to maximize your agricultural productivity.</p>
             <div class="hero-buttons">
-                <a href="http://localhost:3000/login" class="btn btn-primary">Get Started <i class="fas fa-rocket"></i></a>
+                <a href="/login" class="btn btn-primary">Get Started <i class="fas fa-rocket"></i></a>
                 <a href="#features" class="btn btn-outline">Learn More <i class="fas fa-play"></i></a>
             </div>
         </div>
     </section>
 
-    <!-- ✅ Crop Price Ticker -->
     <section class="crop-ticker-section">
         <div class="ticker-header-bar">
             <span class="live-indicator"></span>
@@ -197,7 +194,6 @@
         </div>
     </section>
 
-    <!-- Features Section -->
     <section class="features" id="features">
         <div class="container">
             <div class="section-header">
@@ -245,18 +241,16 @@
         </div>
     </section>
 
-    <!-- CTA Section -->
     <section class="cta-section">
         <div class="container">
             <div class="cta-content">
                 <h2>Ready to Transform Your Farming?</h2>
                 <p>Join thousands of farmers who are already using FarmAssist to improve their productivity</p>
-                <a href="http://localhost:3000/login" class="btn btn-primary btn-large">Start Your Journey <i class="fas fa-arrow-right"></i></a>
+                <a href="/login" class="btn btn-primary btn-large">Start Your Journey <i class="fas fa-arrow-right"></i></a>
             </div>
         </div>
     </section>
 
-    <!-- Footer -->
     <footer class="footer">
         <div class="container">
             <div class="footer-content">
@@ -309,7 +303,6 @@
         </div>
     </footer>
 
-    <!-- Navbar hamburger script -->
     <script>
         document.querySelector('.hamburger').addEventListener('click', function () {
             document.querySelector('.nav-menu').classList.toggle('active');
@@ -330,32 +323,23 @@
         });
     </script>
 
-    <!-- ✅ Crop Ticker Script -->
     <script>
         document.addEventListener('DOMContentLoaded', function () {
-         const cropData = <%- JSON.stringify(commodities) %>;
-
+            const cropData = <%- JSON.stringify(commodities) %>;
             const ticker = document.getElementById('cropTicker');
             if (!ticker) return;
 
-            // Duplicate for seamless infinite loop
             const all = [...cropData, ...cropData];
-
             ticker.innerHTML = all.map(c => {
-                const up = c.change >= 0;
                 return `
                     <div class="crop-card">
-                        <div class="crop-name">
-                           
-                            ${c.name}
-                        </div>
+                        <div class="crop-name">${c.name}</div>
                         <div class="crop-price">${c.price}</div>
-                       
-                       
                     </div>`;
             }).join('');
         });
     </script>
+
     <script>
     document.addEventListener('DOMContentLoaded', function() {
         const tempDisplay = document.getElementById('current-temp');
@@ -367,15 +351,12 @@
                 const lon = position.coords.longitude;
 
                 try {
-                    // 1. Fetch Temperature from Open-Meteo
                     const weatherRes = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true`);
                     const weatherData = await weatherRes.json();
                     
-                    // 2. Fetch City Name using Reverse Geocoding (BigDataCloud - Free/No Key)
                     const geoRes = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=en`);
                     const geoData = await geoRes.json();
 
-                    // Update UI
                     const temp = Math.round(weatherData.current_weather.temperature);
                     tempDisplay.innerHTML = `<i class="fas fa-temperature-high"></i> ${temp}°C`;
                     locationDisplay.innerText = geoData.city || geoData.locality || "Your Farm";
@@ -386,13 +367,11 @@
                 }
             }, (error) => {
                 locationDisplay.innerText = "Location access denied";
-                console.warn("User denied geolocation");
             });
         } else {
             locationDisplay.innerText = "Browser doesn't support Geolocation";
         }
     });
-</script>
-
+    </script>
 </body>
 </html>

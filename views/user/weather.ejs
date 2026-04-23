@@ -30,7 +30,7 @@
         .forecast-day i {
             font-size: 1.8rem;
             margin: 10px 0;
-            color: #4A90E2; /* Nice blue for weather icons */
+            color: #4A90E2; 
         }
         .forecast-day .day {
             font-weight: 700;
@@ -48,34 +48,15 @@
             text-transform: capitalize;
         }
         .weather-main img {
-    width: 80px; /* Bigger icon for the main display */
-    height: 80px;
-}
-.weather-icon-large {
-    filter: drop-shadow(0px 4px 4px rgba(0,0,0,0.1));
-}
+            width: 80px;
+            height: 80px;
+        }
+        .weather-icon-large {
+            filter: drop-shadow(0px 4px 4px rgba(0,0,0,0.1));
+        }
     </style>
 </head>
 <body>
-    <!--<nav class="navbar">
-        <div class="nav-container">
-            <a href="/home" class="logo">
-                <i class="fas fa-leaf"></i>
-                <span>FarmAssist</span>
-            </a>
-            <ul class="nav-menu">
-                <li><a href="/home">Home</a></li>
-                <li><a href="/about">About</a></li>
-                <li><a href="/contact">FAQ</a></li>
-                <li><a href="/feedback">Feedback</a></li>
-                <li><a href="/login" class="login-btn">Login <i class="fas fa-arrow-right"></i></a></li>
-            </ul>
-            <div class="hamburger">
-                <i class="fas fa-bars"></i>
-            </div>
-        </div>
-    </nav>-->
-
     <div class="dashboard-container">
         <aside class="sidebar">
             <div class="sidebar-header">
@@ -83,57 +64,58 @@
                 <h3><%= user.fullname %></h3>
                 <p>Farmer</p>
             </div>
-                    <ul class="sidebar-menu">
-                <li class="active"><a href="http://localhost:3000/<%= id %>/dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
-                <li><a href="http://localhost:3000/<%= id %>/weather"><i class="fas fa-cloud-sun"></i> Weather</a></li>
-                <li><a href="http://localhost:3000/<%= id %>/crops"><i class="fas fa-seedling"></i> My Crops</a></li>
-                <li><a href="http://localhost:3000/<%= id %>/markets"><i class="fas fa-chart-line"></i> Market Prices</a></li>
-                    <li><a href="http://localhost:3000/<%=id%>/feedback"><i class="fa-solid fa-pen-to-square"></i>Feedback</i></a></li>
-                    
-                <li><a href="http://localhost:3000/logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            <ul class="sidebar-menu">
+                <li><a href="/<%= id %>/dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li class="active"><a href="/<%= id %>/weather"><i class="fas fa-cloud-sun"></i> Weather</a></li>
+                <li><a href="/<%= id %>/crops"><i class="fas fa-seedling"></i> My Crops</a></li>
+                <li><a href="/<%= id %>/markets"><i class="fas fa-chart-line"></i> Market Prices</a></li>
+                <li><a href="/<%=id%>/feedback"><i class="fa-solid fa-pen-to-square"></i> Feedback</a></li>
+                <li><a href="/logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
             </ul>
         </aside>
 
         <main class="main-content">
             <div class="page-header">
                 <h1>Weather Forecast</h1>
-                <p>Past trends for better farming decisions</p>
+                <p>Real-time data and trends for better farming decisions</p>
             </div>
 
             <div class="current-weather">
-    <div class="weather-main">
-        <img src="<%= icon %>" alt="weather-icon" class="weather-icon-large">
-        <div class="temp-display">
-            <span class="current-temp"><%= temp %>°C</span>
-            <span class="feels-like">Feels like <%= feelsLike %>°C</span>
-        </div>
-        <div class="weather-desc">
-            <h3><%= cond %></h3>
-            <p>Perfect for farming activities</p>
-        </div>
-    </div>
-    <div class="weather-stats">
-        <div class="weather-stat">
-            <i class="fas fa-tint"></i>
-            <span>Humidity</span>
-            <strong> <%= humidity %>%</strong>
-        </div>
-        <div class="weather-stat">
-            <i class="fas fa-wind"></i>
-            <span>Wind</span>
-            <strong> <%= wind %> km/h</strong>
-        </div>
-        <div class="weather-stat">
-            <i class="fas fa-compress"></i>
-            <span>Pressure</span>
-            <strong> <%= pressure %> hPa</strong>
-        </div>
-    </div>
-</div>
-  <br><br>
+                <div class="weather-main">
+                    <img src="<%= icon %>" alt="weather-icon" class="weather-icon-large">
+                    <div class="temp-display">
+                        <span class="current-temp"><%= temp %>°C</span>
+                        <span class="feels-like">Feels like <%= feelsLike %>°C</span>
+                    </div>
+                    <div class="weather-desc">
+                        <h3><%= cond %></h3>
+                        <p>Perfect for farming activities</p>
+                    </div>
+                </div>
+                <div class="weather-stats">
+                    <div class="weather-stat">
+                        <i class="fas fa-tint"></i>
+                        <span>Humidity</span>
+                        <strong> <%= humidity %>%</strong>
+                    </div>
+                    <div class="weather-stat">
+                        <i class="fas fa-wind"></i>
+                        <span>Wind</span>
+                        <strong> <%= wind %> km/h</strong>
+                    </div>
+                    <div class="weather-stat">
+                        <i class="fas fa-compress"></i>
+                        <span>Pressure</span>
+                        <strong> <%= pressure %> hPa</strong>
+                    </div>
+                </div>
+            </div>
+            
+            <br><br>
+
             <div class="card">
                 <div class="card-header">
-                    <h3><i class="fas fa-calendar-week"></i>3-Days weather Forecast </h3>
+                    <h3><i class="fas fa-calendar-week"></i> 3-Day Forecast</h3>
                 </div>
                 <div class="week-forecast">
                     <% for(let temp of SevendaysTemp) { %>
@@ -141,11 +123,11 @@
                             <span class="day"><%= temp.day %></span>
                             <% 
                                 let iconClass = 'fa-cloud';
-                                let cond = temp.condition.toLowerCase();
-                                if(cond.includes('sun') || cond.includes('clear')) iconClass = 'fa-sun';
-                                else if(cond.includes('rain') || cond.includes('drizzle')) iconClass = 'fa-cloud-showers-heavy';
-                                else if(cond.includes('thunder')) iconClass = 'fa-bolt';
-                                else if(cond.includes('cloud')) iconClass = 'fa-cloud-sun';
+                                let condStr = temp.condition.toLowerCase();
+                                if(condStr.includes('sun') || condStr.includes('clear')) iconClass = 'fa-sun';
+                                else if(condStr.includes('rain') || condStr.includes('drizzle')) iconClass = 'fa-cloud-showers-heavy';
+                                else if(condStr.includes('thunder')) iconClass = 'fa-bolt';
+                                else if(condStr.includes('cloud')) iconClass = 'fa-cloud-sun';
                             %>
                             <i class="fas <%= iconClass %>"></i>
                             <span class="high"><%= temp.temp %>°C</span>
@@ -154,19 +136,19 @@
                     <% } %>
                 </div>
             </div>
-
-           
         </main>
     </div>
 
     <script>
-        // Hamburger Menu Logic
-        document.querySelector('.hamburger').addEventListener('click', function() {
-            document.querySelector('.nav-menu').classList.toggle('active');
-            const icon = this.querySelector('i');
-            icon.classList.toggle('fa-bars');
-            icon.classList.toggle('fa-times');
-        });
+        const hamburger = document.querySelector('.hamburger');
+        if (hamburger) {
+            hamburger.addEventListener('click', function() {
+                document.querySelector('.nav-menu').classList.toggle('active');
+                const icon = this.querySelector('i');
+                icon.classList.toggle('fa-bars');
+                icon.classList.toggle('fa-times');
+            });
+        }
     </script>
 </body>
 </html>

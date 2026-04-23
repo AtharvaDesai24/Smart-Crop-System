@@ -5,22 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard - FarmAssist</title>
     <link rel="stylesheet" href="/style.css">
-    
-        <link rel="stylesheet" href="/feedback.css">
-        <link rel="stylesheet" href="/user-dashboard.css">
+    <link rel="stylesheet" href="/feedback.css">
+    <link rel="stylesheet" href="/user-dashboard.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         /* Stars styling */
         .stars {
             display: flex;
-            flex-direction: row; /* Left-to-right */
+            flex-direction: row;
             gap: 3px;
             position: relative;
             left: 25%;
             top: 15px;
         }
         .stars input {
-            display: none; /* hide radio buttons */
+            display: none;
         }
         .stars label {
             font-size: 30px;
@@ -56,93 +55,81 @@
                 <li><a href="/<%= id %>/weather"><i class="fas fa-cloud-sun"></i> Weather</a></li>
                 <li><a href="/<%= id %>/crops"><i class="fas fa-seedling"></i> My Crops</a></li>
                 <li><a href="/<%= id %>/markets"><i class="fas fa-chart-line"></i> Market Prices</a></li>
-                   <li><a href="http://localhost:3000/<%=id%>/feedback"><i class="fa-solid fa-pen-to-square"></i>Feedback</i></a></li>
+                <li><a href="/<%=id%>/feedback"><i class="fa-solid fa-pen-to-square"></i> Feedback</a></li>
                 <li><a href="/logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
             </ul>
         </aside>
 
         <main class="main-content">
             <section class="page-header">
-        <div class="container">
-            <span class="hero-badge">We Value Your Opinion</span>
-            <h1>Your <span class="highlight">Feedback</span></h1>
-            <p>Help us improve FarmAssist with your valuable suggestions</p>
-        </div>
-    </section>
-
-    <!-- Feedback Section -->
-    <section class="feedback-section">
-        <div class="container">
-            <div class="feedback-grid">
-
-                <div class="feedback-intro">
-                    <i class="fas fa-comment-dots"></i>
-                    <h2>Share Your Experience</h2>
-                    <p>Your feedback helps us understand what we're doing right and where we can improve.</p>
+                <div class="container">
+                    <span class="hero-badge">We Value Your Opinion</span>
+                    <h1>Your <span class="highlight">Feedback</span></h1>
+                    <p>Help us improve FarmAssist with your valuable suggestions</p>
                 </div>
+            </section>
 
-                <div class="feedback-form-container">
-
-                    <!-- Form -->
-                    <form class="feedback-form" method="POST" action="/<%= id %>/feedback">
-                        <h3>Share Your Experience</h3>
-
-                        <!-- Rating -->
-                        <div class="rating-section">
-                            <label>How would you rate FarmAssist?</label>
-                            <div class="stars">
-                                <input type="radio" name="rating" value="1" id="star1" required>
-                                <label for="star1"><i class="fas fa-star"></i></label>
-
-                                <input type="radio" name="rating" value="2" id="star2">
-                                <label for="star2"><i class="fas fa-star"></i></label>
-
-                                <input type="radio" name="rating" value="3" id="star3">
-                                <label for="star3"><i class="fas fa-star"></i></label>
-
-                                <input type="radio" name="rating" value="4" id="star4">
-                                <label for="star4"><i class="fas fa-star"></i></label>
-
-                                <input type="radio" name="rating" value="5" id="star5">
-                                <label for="star5"><i class="fas fa-star"></i></label>
-                            </div>
+            <section class="feedback-section">
+                <div class="container">
+                    <div class="feedback-grid">
+                        <div class="feedback-intro">
+                            <i class="fas fa-comment-dots"></i>
+                            <h2>Share Your Experience</h2>
+                            <p>Your feedback helps us understand what we're doing right and where we can improve.</p>
                         </div>
 
-                        <!-- Service Selection -->
-                        <div class="form-group">
-                            <i class="fas fa-tag"></i>
-                            <select name="service" required>
-                                <option value="" disabled selected>Select Service Used</option>
-                                <option>Weather Updates</option>
-                                <option>Crop Suggestions</option>
-                                <option>Market Prices</option>
-                                <option>All Services</option>
-                            </select>
+                        <div class="feedback-form-container">
+                            <form class="feedback-form" method="POST" action="/<%= id %>/feedback">
+                                <h3>Share Your Experience</h3>
+
+                                <div class="rating-section">
+                                    <label>How would you rate FarmAssist?</label>
+                                    <div class="stars">
+                                        <input type="radio" name="rating" value="1" id="star1" required>
+                                        <label for="star1"><i class="fas fa-star"></i></label>
+
+                                        <input type="radio" name="rating" value="2" id="star2">
+                                        <label for="star2"><i class="fas fa-star"></i></label>
+
+                                        <input type="radio" name="rating" value="3" id="star3">
+                                        <label for="star3"><i class="fas fa-star"></i></label>
+
+                                        <input type="radio" name="rating" value="4" id="star4">
+                                        <label for="star4"><i class="fas fa-star"></i></label>
+
+                                        <input type="radio" name="rating" value="5" id="star5">
+                                        <label for="star5"><i class="fas fa-star"></i></label>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <i class="fas fa-tag"></i>
+                                    <select name="service" required>
+                                        <option value="" disabled selected>Select Service Used</option>
+                                        <option>Weather Updates</option>
+                                        <option>Crop Suggestions</option>
+                                        <option>Market Prices</option>
+                                        <option>All Services</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <i class="fas fa-comment"></i>
+                                    <textarea name="feedback" placeholder="Your Feedback" rows="5" required></textarea>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary btn-block">
+                                    Submit Feedback <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </form>
                         </div>
-
-                        <!-- Feedback Message -->
-                        <div class="form-group">
-                            <i class="fas fa-comment"></i>
-                            <textarea name="feedback" placeholder="Your Feedback" rows="5" required></textarea>
-                        </div>
-
-                        <!-- Submit -->
-                        <button type="submit" class="btn btn-primary btn-block">
-                            Submit Feedback <i class="fas fa-paper-plane"></i>
-                        </button>
-                    </form>
-
+                    </div>
                 </div>
-            </div>
-        </div>
-    </section>
-
-
+            </section>
         </main>
     </div>
 
     <script>
-        // Simplified Mobile menu toggle
         const hamburger = document.querySelector('.hamburger');
         if (hamburger) {
             hamburger.addEventListener('click', function() {
@@ -153,8 +140,7 @@
             });
         }
 
-         const starLabels = document.querySelectorAll('.stars label');
-
+        const starLabels = document.querySelectorAll('.stars label');
         starLabels.forEach((label, index) => {
             label.addEventListener('click', () => {
                 starLabels.forEach((l, i) => {

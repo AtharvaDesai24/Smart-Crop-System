@@ -22,7 +22,7 @@
                 <li><a href="/<%= id %>/weather"><i class="fas fa-cloud-sun"></i> Weather</a></li>
                 <li><a href="/<%= id %>/crops"><i class="fas fa-seedling"></i> My Crops</a></li>
                 <li><a href="/<%= id %>/markets"><i class="fas fa-chart-line"></i> Market Prices</a></li>
-                  <li><a href="http://localhost:3000/<%=id%>/feedback"><i class="fa-solid fa-pen-to-square"></i>Feedback</i></a></li>
+                <li><a href="/<%=id%>/feedback"><i class="fa-solid fa-pen-to-square"></i> Feedback</a></li>
                 <li><a href="/logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
             </ul>
         </aside>
@@ -149,7 +149,6 @@
     </div>
 
     <script>
-        // Simplified Mobile menu toggle
         const hamburger = document.querySelector('.hamburger');
         if (hamburger) {
             hamburger.addEventListener('click', function() {

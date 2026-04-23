@@ -9,31 +9,29 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-    <!-- Navbar -->
     <nav class="navbar">
-             <div class="nav-container">
-            <a href="http://localhost:3000/home" class="logo">
+        <div class="nav-container">
+            <a href="/home" class="logo">
                 <i class="fas fa-leaf"></i>
                 <span>FarmAssist</span>
             </a>
             <ul class="nav-menu">
-    <li><a href="/home">Home</a></li>
-    <li><a href="/about">About</a></li>
-    <li><a href="/faq">FAQ</a></li>
-    <% if (currUser) { %>
-        <li><a href="/<%= currUser._id %>/dashboard">Dashboard</a></li>
-        <li><a href="/logout">Logout</a></li>
-    <% } else { %>
-        <li><a href="/login" class="login-btn">Login <i class="fas fa-arrow-right"></i></a></li>
-    <% } %>
-</ul>
+                <li><a href="/home">Home</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/faq">FAQ</a></li>
+                <% if (currUser) { %>
+                    <li><a href="/<%= currUser._id %>/dashboard">Dashboard</a></li>
+                    <li><a href="/logout">Logout</a></li>
+                <% } else { %>
+                    <li><a href="/login" class="login-btn">Login <i class="fas fa-arrow-right"></i></a></li>
+                <% } %>
+            </ul>
             <div class="hamburger">
                 <i class="fas fa-bars"></i>
             </div>
         </div>
     </nav>
 
-    <!-- Login Section -->
     <section class="login-section">
         <div class="container">
             <div class="login-wrapper">
@@ -62,18 +60,11 @@
                         <div class="form-group">
                             <i class="fas fa-user-tag"></i>
                             <select id="userType" name="role" required>
-                               <option value="user" disabled selected>Select User Type</option>
-                                    <option value="user">Farmer</option>
-                                    <option value="admin">Admin</option>
+                                <option value="user" disabled selected>Select User Type</option>
+                                <option value="user">Farmer</option>
+                                <option value="admin">Admin</option>
                             </select>
                         </div>
-                        
-                       <!-- <div class="form-options">
-                            <label class="checkbox">
-                                <input type="checkbox"> Remember me
-                            </label>
-                            <a href="#" class="forgot-link">Forgot Password?</a>
-                        </div>-->
                         
                         <button type="submit" class="btn btn-primary btn-block">
                             Login <i class="fas fa-arrow-right"></i>
@@ -81,7 +72,7 @@
                     </form>
                     
                     <div class="login-footer">
-                        <p>Don't have an account? <a href="http://localhost:3000/register" class="register-link">Register Here</a></p>
+                        <p>Don't have an account? <a href="/register" class="register-link">Register Here</a></p>
                     </div>
                 </div>
                 
@@ -106,9 +97,8 @@
         </div>
     </section>
 
-    <!-- Footer -->
     <footer class="footer">
-         <div class="container">
+        <div class="container">
             <div class="footer-content">
                 <div class="footer-section">
                     <div class="logo">
@@ -126,11 +116,11 @@
                 <div class="footer-section">
                     <h4>Quick Links</h4>
                     <ul>
-                        <li><a href="http://localhost:3000/about">About Us</a></li>
-                        <li><a href="http://localhost:3000/faq">faq</a></li>
-                    <li>
-                  <a href="<%= currUser ? '/' + currUser._id + '/feedback' : '/login' %>">Feedback</a>
-                    </li>
+                        <li><a href="/about">About Us</a></li>
+                        <li><a href="/faq">faq</a></li>
+                        <li>
+                            <a href="<%= currUser ? '/' + currUser._id + '/feedback' : '/login' %>">Feedback</a>
+                        </li>
                         <li><a href="#">Privacy Policy</a></li>
                     </ul>
                 </div>
@@ -158,7 +148,7 @@
     </footer>
 
     <script>
-        // Mobile menu toggle
+        // Restored all script functionality exactly as provided
         document.querySelector('.hamburger').addEventListener('click', function() {
             document.querySelector('.nav-menu').classList.toggle('active');
             const icon = this.querySelector('i');
@@ -177,7 +167,6 @@
             }
         });
 
-        // Toggle password visibility
         document.getElementById('togglePassword').addEventListener('click', function() {
             const password = document.getElementById('password');
             if(password.type === 'password') {
@@ -190,9 +179,6 @@
                 this.classList.add('fa-eye');
             }
         });
-
-    
-
     </script>
 </body>
 </html>

@@ -9,32 +9,30 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-    <!-- Navbar -->
     <nav class="navbar">
         <div class="nav-container">
-            <a href="http://localhost:3000/home" class="logo">
+            <a href="/home" class="logo">
                 <i class="fas fa-leaf"></i>
                 <span>FarmAssist</span>
             </a>
             
-           <ul class="nav-menu">
-    <li><a href="/home">Home</a></li>
-    <li><a href="/about">About</a></li>
-    <li><a href="/faq">FAQ</a></li>
-    <% if (currUser) { %>
-        <li><a href="/<%= currUser._id %>/dashboard">Dashboard</a></li>
-        <li><a href="/logout">Logout</a></li>
-    <% } else { %>
-        <li><a href="/login" class="login-btn">Login <i class="fas fa-arrow-right"></i></a></li>
-    <% } %>
-</ul>
+            <ul class="nav-menu">
+                <li><a href="/home">Home</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/faq">FAQ</a></li>
+                <% if (currUser) { %>
+                    <li><a href="/<%= currUser._id %>/dashboard">Dashboard</a></li>
+                    <li><a href="/logout">Logout</a></li>
+                <% } else { %>
+                    <li><a href="/login" class="login-btn">Login <i class="fas fa-arrow-right"></i></a></li>
+                <% } %>
+            </ul>
             <div class="hamburger">
                 <i class="fas fa-bars"></i>
             </div>
         </div>
     </nav>
 
-    <!-- Page Header -->
     <section class="page-header">
         <div class="container">
             <span class="hero-badge">Who We Are</span>
@@ -43,7 +41,6 @@
         </div>
     </section>
 
-    <!-- Our Story Section -->
     <section class="about-section">
         <div class="container">
             <div class="about-grid">
@@ -86,7 +83,6 @@
         </div>
     </section>
 
-    <!-- Mission Vision Values (Pure Theory) -->
     <section class="mission-vision">
         <div class="container">
             <div class="section-header">
@@ -120,7 +116,6 @@
         </div>
     </section>
 
-    <!-- Footer -->
     <footer class="footer">
          <div class="container">
             <div class="footer-content">
@@ -138,20 +133,20 @@
                     </div>
                 </div>
                 <div class="footer-section">
-    <h4>Quick Links</h4>
-    <ul>
-        <li><a href="/about">About Us</a></li>
-        <li><a href="/faq">FAQ</a></li>
-        
-        <% if (currUser) { %>
-            <li><a href="/<%= currUser._id %>/feedback">Feedback</a></li>
-        <% } else { %>
-            <li><a href="/login">Feedback (Login Required)</a></li>
-        <% } %>
-        
-        <li><a href="#">Privacy Policy</a></li>
-    </ul>
-</div>
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="/about">About Us</a></li>
+                        <li><a href="/faq">FAQ</a></li>
+                        
+                        <% if (currUser) { %>
+                            <li><a href="/<%= currUser._id %>/feedback">Feedback</a></li>
+                        <% } else { %>
+                            <li><a href="/login">Feedback (Login Required)</a></li>
+                        <% } %>
+                        
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
                 <div class="footer-section">
                     <h4>Services</h4>
                     <ul>
@@ -176,6 +171,7 @@
     </footer>
 
     <script>
+        // Hamburger Menu Toggle
         document.querySelector('.hamburger').addEventListener('click', function() {
             document.querySelector('.nav-menu').classList.toggle('active');
             const icon = this.querySelector('i');
@@ -183,6 +179,7 @@
             icon.classList.toggle('fa-times');
         });
 
+        // Close menu on outside click
         document.addEventListener('click', function(event) {
             const navMenu = document.querySelector('.nav-menu');
             const hamburger = document.querySelector('.hamburger');
