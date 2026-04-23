@@ -1,0 +1,317 @@
+/* ===== PAGE HEADER ===== */
+.page-header {
+    padding: 100px 0 80px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: var(--white);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.page-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.1"><path d="M0 0 L100 100 M100 0 L0 100" stroke="white" stroke-width="1"/></svg>');
+    opacity: 0.1;
+}
+
+.page-header h1 {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    position: relative;
+}
+
+.page-header p {
+    font-size: 1.2rem;
+    opacity: 0.95;
+    max-width: 600px;
+    margin: 0 auto;
+    position: relative;
+}
+
+/* ===== FEEDBACK SECTION ===== */
+.feedback-section {
+    padding: 80px 0;
+    background: var(--white);
+}
+
+.feedback-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+}
+
+/* ===== FEEDBACK INTRO ===== */
+.feedback-intro {
+    padding: 40px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: var(--white);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+}
+
+.feedback-intro i {
+    font-size: 4rem;
+    margin-bottom: 20px;
+}
+
+.feedback-intro h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+.feedback-intro p {
+    opacity: 0.9;
+    margin-bottom: 40px;
+    line-height: 1.8;
+}
+
+/* ===== TESTIMONIALS ===== */
+.testimonials {
+    margin-top: 40px;
+}
+
+.testimonial {
+    background: rgba(255,255,255,0.1);
+    padding: 30px;
+    border-radius: 15px;
+    position: relative;
+    backdrop-filter: blur(10px);
+}
+
+.testimonial i {
+    font-size: 2rem;
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    opacity: 0.3;
+    color: var(--white);
+}
+
+.testimonial p {
+    margin: 30px 0 20px;
+    font-style: italic;
+    line-height: 1.8;
+}
+
+.testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.testimonial-author img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--white);
+}
+
+.testimonial-author h5 {
+    margin-bottom: 5px;
+    font-size: 1.1rem;
+}
+
+.testimonial-author span {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+/* ===== FEEDBACK FORM ===== */
+.feedback-form-container {
+    background: linear-gradient(135deg, var(--white), var(--light));
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+}
+
+.feedback-form h3 {
+    font-size: 1.8rem;
+    margin-bottom: 30px;
+    text-align: center;
+    color: var(--primary);
+}
+
+/* ===== RATING SECTION ===== */
+.rating-section {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: var(--white);
+    border-radius: 10px;
+}
+
+.rating-section label {
+    display: block;
+    margin-bottom: 15px;
+    font-weight: 600;
+    color: var(--dark);
+}
+
+.stars {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.stars i {
+    font-size: 2.5rem;
+    color: var(--gray);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.stars i:hover,
+.stars i.active {
+    color: var(--warning);
+    transform: scale(1.2);
+}
+
+/* ===== FORM ELEMENTS ===== */
+.form-group {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 15px 20px 15px 50px;
+    border: 2px solid var(--light);
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: var(--transition);
+    background: var(--white);
+    appearance: none;
+}
+
+.form-group select {
+    cursor: pointer;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(46,125,50,0.1);
+}
+
+.form-group i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--gray);
+    font-size: 1.2rem;
+    transition: var(--transition);
+    pointer-events: none;
+}
+
+.form-group textarea + i {
+    top: 25px;
+    transform: none;
+}
+
+.form-group select + i {
+    pointer-events: none;
+}
+
+.form-group input:focus + i,
+.form-group textarea:focus + i,
+.form-group select:focus + i {
+    color: var(--primary);
+}
+
+/* ===== RESPONSIVE (Feedback Page) ===== */
+@media screen and (max-width: 992px) {
+    .feedback-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .page-header h1 {
+        font-size: 2.5rem;
+    }
+    
+    .feedback-intro {
+        padding: 30px;
+    }
+    
+    .feedback-form-container {
+        padding: 30px 20px;
+    }
+    
+    .stars {
+        gap: 10px;
+    }
+    
+    .stars i {
+        font-size: 2rem;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .page-header h1 {
+        font-size: 2rem;
+    }
+    
+    .page-header p {
+        font-size: 1rem;
+    }
+    
+    .stars i {
+        font-size: 1.5rem;
+    }
+    
+    .testimonial {
+        padding: 20px;
+    }
+    
+    .testimonial-author {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+
+/*/starts*/
+.stars {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-start;
+}
+
+.stars input {
+    display: none;
+}
+
+.stars label {
+    font-size: 30px;
+    color: #ccc;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* Hover effect */
+.stars label:hover,
+.stars label:hover ~ label {
+    color: gold;
+}
+
+/* Selected stars */
+.stars input:checked ~ label {
+    color: gold;
+}

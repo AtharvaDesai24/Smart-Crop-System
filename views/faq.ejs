@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - FarmAssist</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* FAQ Specific Styles - The Leaf Green Theme */
+        .page-header {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?auto=format&fit=crop&q=80');
+            background-size: cover;
+            background-position: center;
+            color: #fff;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .hero-badge {
+            background: #27ae60;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        .highlight { color: #27ae60; }
+
+        .faq-section {
+            padding: 60px 0 100px;
+            background-color: #f8faf9;
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: #fff;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .faq-item:hover {
+            border-color: #27ae60;
+            box-shadow: 0 4px 12px rgba(39, 174, 96, 0.1);
+        }
+
+        .faq-question {
+            padding: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .faq-question h3 {
+            margin: 0;
+            font-size: 1.1rem;
+            color: #2d3436;
+            font-weight: 600;
+        }
+
+        .faq-question i {
+            color: #27ae60;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            background-color: #fcfdfd;
+        }
+
+        .faq-answer p {
+            padding: 0 24px 24px;
+            margin: 0;
+            color: #636e72;
+            line-height: 1.7;
+        }
+
+        /* Active State logic */
+        .faq-item.active { border-color: #27ae60; }
+        .faq-item.active .faq-answer { max-height: 300px; }
+        .faq-item.active .faq-question i { transform: rotate(45deg); color: #d63031; }
+
+        .faq-cta {
+            text-align: center;
+            margin-top: 50px;
+            padding: 30px;
+            background: #fff;
+            border-radius: 15px;
+            border: 1px dashed #27ae60;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="http://localhost:3000/home" class="logo">
+                <i class="fas fa-leaf"></i>
+                <span>FarmAssist</span>
+            </a>
+            <ul class="nav-menu">
+    <li><a href="/home">Home</a></li>
+    <li><a href="/about">About</a></li>
+    <li><a href="/faq">FAQ</a></li>
+    <% if (currUser) { %>
+        <li><a href="/<%= currUser._id %>/dashboard">Dashboard</a></li>
+        <li><a href="/logout">Logout</a></li>
+    <% } else { %>
+        <li><a href="/login" class="login-btn">Login <i class="fas fa-arrow-right"></i></a></li>
+    <% } %>
+</ul>
+            <div class="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div class="container">
+            <span class="hero-badge">Help Center</span>
+            <h1>Common <span class="highlight">Questions</span></h1>
+            <p>Find quick answers to help you get the most out of FarmAssist</p>
+        </div>
+    </section>
+
+    <section class="faq-section">
+        <div class="container">
+            <div class="faq-container">
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>How does the soil moisture tracking work?</h3>
+                        <i class="fas fa-plus"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We use high-resolution satellite data and meteorological models to estimate soil moisture levels at various depths for your specific coordinates.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Where do you get the market prices from?</h3>
+                        <i class="fas fa-plus"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Our prices are synced daily from official agricultural mandis and commodity exchange APIs to ensure you see the most accurate rates.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>What are N, P, and pH requirements?</h3>
+                        <i class="fas fa-plus"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>N (Nitrogen) and P (Phosphorus) are essential nutrients for growth. pH measures soil acidity. FarmAssist provides the 'Ideal Range' based on the specific crop you grow.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Can I change my crop after registration?</h3>
+                        <i class="fas fa-plus"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes! You can update your current cultivation at any time through the Dashboard settings to see new requirements.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="faq-cta">
+                <p>Didn't find what you were looking for?</p>
+                <a href="http://localhost:3000/contact" class="btn btn-primary">Contact Support <i class="fas fa-headset"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <i class="fas fa-leaf"></i>
+                        <span>FarmAssist</span>
+                    </div>
+                    <p>Empowering farmers with technology for a sustainable future.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+    <h4>Quick Links</h4>
+    <ul>
+        <li><a href="/about">About Us</a></li>
+        <li><a href="/faq">FAQ</a></li>
+        
+        <% if (currUser) { %>
+            <li><a href="/<%= currUser._id %>/feedback">Feedback</a></li>
+        <% } else { %>
+            <li><a href="/login">Feedback (Login Required)</a></li>
+        <% } %>
+        
+        <li><a href="#">Privacy Policy</a></li>
+    </ul>
+</div>
+                <div class="footer-section">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#">Weather Updates</a></li>
+                        <li><a href="#">Crop Advisory</a></li>
+                        <li><a href="#">Market Prices</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-phone"></i> 8767734130</li>
+                        <li><i class="fas fa-envelope"></i> deshpandet101@gmail.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Agricultural Hub, MMCOE</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 FarmAssist. All rights reserved. | Made with <i class="fas fa-heart"></i> for farmers</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Accordion functionality
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                faqItems.forEach(el => el.classList.remove('active'));
+                if (!isActive) item.classList.add('active');
+            });
+        });
+
+        // Hamburger Menu Toggle
+        document.querySelector('.hamburger').addEventListener('click', function() {
+            document.querySelector('.nav-menu').classList.toggle('active');
+            const icon = this.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+    </script>
+</body>
+</html>

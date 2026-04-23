@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Market Prices - FarmAssist</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/dashboard.css">
+    <link rel="stylesheet" href="/user-dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+   <!-- <nav class="navbar">
+              <div class="nav-container">
+            <a href="http://localhost:3000/home" class="logo">
+                <i class="fas fa-leaf"></i>
+                <span>FarmAssist</span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="http://localhost:3000/home" class="active">Home</a></li>
+                <li><a href="http://localhost:3000/about">About</a></li>
+                <li><a href="http://localhost:3000/faq">FAQ</a></li>
+                <li><a href="http://localhost:3000/<%=id%>/feedback">Feedback</a></li>
+                <li><a href="http://localhost:3000/login" class="login-btn">Login <i class="fas fa-arrow-right"></i></a></li>
+            </ul>
+            <div class="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>-->
+
+    <!-- Dashboard Sidebar & Main Content -->
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <img src="https://static.vecteezy.com/system/resources/previews/000/439/863/original/vector-users-icon.jpg" alt="Profile" class="profile-img">
+                <h3><%= user.fullname %></h3>
+                <p>Farmer</p>
+            </div>
+                <ul class="sidebar-menu">
+                <li class="active"><a href="http://localhost:3000/<%= id %>/dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li><a href="http://localhost:3000/<%= id %>/weather"><i class="fas fa-cloud-sun"></i> Weather</a></li>
+                <li><a href="http://localhost:3000/<%= id %>/crops"><i class="fas fa-seedling"></i> My Crops</a></li>
+                <li><a href="http://localhost:3000/<%= id %>/markets"><i class="fas fa-chart-line"></i> Market Prices</a></li>
+                   <li><a href="http://localhost:3000/<%=id%>/feedback"><i class="fa-solid fa-pen-to-square"></i>Feedback</i></a></li>
+                <li><a href="http://localhost:3000/logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="page-header">
+                <h1>Market Prices</h1>
+                <p>Live market rates for your produce</p>
+            </div>
+
+            <!-- Search and Filter -->
+        
+    <!-- Prices Table -->
+           <div class="market-tools">
+    <input type="text" id="globalSearch" placeholder="Search crops..." class="search-input">
+    
+ 
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h3><i class="fas fa-chart-line"></i> Today's Rates</h3>
+        <span class="update-time">Last updated:<%= date %></span>
+    </div>
+    <table class="prices-table" id="marketTable">
+        <thead>
+            <tr>
+                <th>Crop</th>
+                <th>Market</th>
+                <th>Price (per quintal)</th>
+                <th>Change</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% for(val of commodities){ %>
+            <tr>
+                <td><i class="fas fa-seedling"></i><%= val.name %></td>
+                <td>Local Mandi</td>
+                <td class="price"><%= val.price %></td>
+                <td class="trend up"><i class="fas fa-arrow-up"></i> <%= val.change %></td>
+            </tr>
+            <% } %>
+        </tbody>
+    </table>
+</div>
+        </main>
+    </div>
+<script>
+    // 1. Case-Insensitive Search Feature
+    const searchInput = document.getElementById('globalSearch');
+    if (searchInput) {
+        searchInput.addEventListener('input', function() {
+            const query = this.value.toLowerCase();
+            const rows = document.querySelectorAll('#marketTable tbody tr');
+
+            rows.forEach(row => {
+                // Cell 0 is Crop, Cell 1 is Market
+                const crop = row.cells[0].textContent.toLowerCase();
+                const market = row.cells[1].textContent.toLowerCase();
+
+                if (crop.includes(query) || market.includes(query)) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        });
+    }
+
+    // 2. Market Dropdown Filter
+    function filterMarket(marketValue) {
+        const rows = document.querySelectorAll('#marketTable tbody tr');
+        
+        rows.forEach(row => {
+            const rowMarket = row.cells[1].textContent.trim();
+            if (marketValue === 'All Markets' || rowMarket === marketValue) {
+                row.style.display = '';
+            } else {
+                row.style.display = 'none';
+            }
+        });
+    }
+</script>
+</body>
+</html>

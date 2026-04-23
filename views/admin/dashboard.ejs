@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - FarmAssist</title>
+ <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Admin Navbar -->
+    <nav class="navbar admin-nav">
+        <div class="nav-container">
+            <a href="http://localhost:3000/admin" class="logo">
+                <i class="fas fa-leaf"></i>
+                <span>FarmAssist Admin</span>
+            </a>
+        
+            
+            
+        </div>
+    </nav>
+
+    <!-- Admin Container -->
+    <div class="dashboard-container">
+        <!-- Admin Sidebar -->
+        <aside class="admin-sidebar">
+            <ul class="sidebar-menu">
+                <li class="active">
+                    <a href="http://localhost:3000/admin/dashboard">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="http://localhost:3000/admin/users">
+                        <i class="fas fa-users"></i>
+                        <span>Users</span>
+                       
+                    </a>
+                </li>
+               <!--<li class="active">
+                    <a href="http://localhost:3000/admin/crops">
+                        <i class="fas fa-seedling"></i>
+                        <span>Crops</span>
+                    </a>
+                </li>-->
+                <li>
+                    <a href="http://localhost:3000/admin/markets">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Market Prices</span>
+                    </a>
+                </li>
+             
+                <li>
+                    <a href="http://localhost:3000/admin/feedback">
+                        <i class="fas fa-comment"></i>
+                        <span>Feedback</span>
+                       
+                    </a>
+                </li>
+              
+                <li class="logout">
+                    <a href="http://localhost:3000/logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <div class="welcome-section">
+                <h1>Admin <span class="highlight">Dashboard</span></h1>
+                <p>Welcome back! Here's your farm management overview</p>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon users">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3><%= totalUser %></h3>
+                        <p>Total Users</p>
+                        
+                    </div>
+                </div>
+              
+                <div class="stat-card">
+                    <div class="stat-icon messages">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3><%= totalFeedbacks %></h3>
+                        <p>Total Feedbacks Received</p>
+                    
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon feedback">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3><%= avgRating %></h3>
+                        <p>Avg Rating</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Action Forms -->
+    
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <i class="fas fa-leaf"></i>
+                        <span>FarmAssist</span>
+                    </div>
+                    <p>Empowering farmers with technology for a sustainable future.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                  <ul>
+                        <li><a href="http://localhost:3000/home">Home</a></li>
+                        <li><a href="http://localhost:3000/about">About Us</a></li>
+                       
+                        <li><a href="http://localhost:3000/feedback">Feedback</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-phone"></i> 8767734130</li>
+                        <li><i class="fas fa-envelope"></i> deshpandet101@gmail.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 FarmAssist. All rights reserved. | Made with <i class="fas fa-heart"></i> for farmers</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Form submissions
+        document.getElementById('addCropForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('✅ Crop added successfully!');
+            this.reset();
+        });
+
+        document.getElementById('updatePriceForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('✅ Market price updated successfully!');
+            this.reset();
+        });
+
+        document.getElementById('sendNotificationForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('✅ Notification sent to farmers!');
+            this.reset();
+        });
+
+        // Global search
+        document.getElementById('globalSearch')?.addEventListener('keyup', function(e) {
+            if(e.key === 'Enter') {
+                alert(`🔍 Searching for: ${this.value}`);
+            }
+        });
+    </script>
+</body>
+</html>

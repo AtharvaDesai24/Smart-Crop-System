@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - FarmAssist</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/dashboard.css">
+    <link rel="stylesheet" href="/user-dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <img src="https://static.vecteezy.com/system/resources/previews/000/439/863/original/vector-users-icon.jpg" alt="Profile" class="profile-img">
+                <h3><%= userInfo.fullname %></h3>
+                <p>Farmer</p>
+            </div>
+            <ul class="sidebar-menu">
+                <li class="active"><a href="/<%= id %>/dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li><a href="/<%= id %>/weather"><i class="fas fa-cloud-sun"></i> Weather</a></li>
+                <li><a href="/<%= id %>/crops"><i class="fas fa-seedling"></i> My Crops</a></li>
+                <li><a href="/<%= id %>/markets"><i class="fas fa-chart-line"></i> Market Prices</a></li>
+                  <li><a href="http://localhost:3000/<%=id%>/feedback"><i class="fa-solid fa-pen-to-square"></i>Feedback</i></a></li>
+                <li><a href="/logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <div class="welcome-section">
+                <h1>Welcome back, <%= userInfo.fullname.split(' ')[0] %>!</h1>
+                <p>Here's what's happening with your farm today</p>
+            </div>
+
+            <div class="weather-widget">
+                <div class="weather-info">
+                    <i class="fas fa-sun"></i>
+                    <div>
+                        <span class="temp"><%= weatherData.temp %>°C</span>
+                        <span class="condition"><%= weatherData.cond %></span>
+                    </div>
+                </div>
+                <div class="weather-details">
+                    <div><i class="fas fa-tint"></i> Humidity: <%= weatherData.humidity %>%</div>
+                    <div><i class="fas fa-wind"></i> Wind: <%= weatherData.wind %> km/h</div>
+                    <div><i class="fas fa-cloud-rain"></i> Precipitation: <%= weatherData.rain %> (mm)</div>
+                </div>
+            </div>
+
+            <div class="content-grid">
+                <div class="left-col">
+                    <div class="card active-crop-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-microscope"></i> Crop Requirements</h3>
+                            <a href="/<%= id %>/crops" class="view-all">Field Log <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                        
+                        <div class="active-crop-content">
+                            <div class="crop-main-info">
+                                <div class="crop-icon-large">
+                                    <i class="fas fa-seedling"></i>
+                                </div>
+                                <div class="crop-title-group">
+                                    <h4><%= cropHarvested.charAt(0).toUpperCase() + cropHarvested.slice(1) %></h4>
+                                    <span class="badge success">Optimal Growth</span>
+                                </div>
+                            </div>
+
+                            <div class="nutrient-status-grid">
+                                <div class="nutrient-item">
+                                    <span class="label">Nitrogen (N)</span>
+                                    <div class="value-box">
+                                        <strong><%= N %></strong> <small>kg/ha</small>
+                                    </div>
+                                    <div class="mini-progress"><div class="fill n-fill" style="width: 70%;"></div></div>
+                                </div>
+                                <div class="nutrient-item">
+                                    <span class="label">Phosphorus (P)</span>
+                                    <div class="value-box">
+                                        <strong><%= P %></strong> <small>kg/ha</small>
+                                    </div>
+                                    <div class="mini-progress"><div class="fill p-fill" style="width: 45%;"></div></div>
+                                </div>
+                                <div class="nutrient-item">
+                                    <span class="label">Soil pH</span>
+                                    <div class="value-box">
+                                        <strong><%= ph %></strong> <small>pH</small>
+                                    </div>
+                                    <% if(ph >= 6 && ph <= 7) { %>
+                                        <span class="status-text text-success">Neutral</span>
+                                    <% } else if(ph > 7) { %>
+                                        <span class="status-text text-success">Alkaline</span>
+                                    <% } else { %>
+                                        <span class="status-text text-success">Acidic</span>    
+                                    <% } %>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-cloud-sun"></i> 3-Day Forecast</h3>
+                        </div>
+                        <div class="forecast-grid">
+                            <% if (weatherData.SevendaysTemp && weatherData.SevendaysTemp.length > 0) { %>
+                                <% for(let i=0; i < Math.min(weatherData.SevendaysTemp.length, 3); i++) { %>
+                                    <div class="forecast-day">
+                                        <span><%= weatherData.SevendaysTemp[i].day %></span>
+                                        <% 
+                                            let iconClass = 'fa-cloud';
+                                            let cond = weatherData.SevendaysTemp[i].condition ? weatherData.SevendaysTemp[i].condition.toLowerCase() : "";
+                                            if(cond.includes('sun') || cond.includes('clear')) iconClass = 'fa-sun';
+                                            else if(cond.includes('rain') || cond.includes('drizzle')) iconClass = 'fa-cloud-showers-heavy';
+                                            else if(cond.includes('thunder')) iconClass = 'fa-bolt';
+                                            else if(cond.includes('cloud')) iconClass = 'fa-cloud-sun';
+                                        %>
+                                        <i class="fas <%= iconClass %>"></i>
+                                        <span><%= weatherData.SevendaysTemp[i].temp %>°C</span>
+                                    </div>
+                                <% } %>
+                            <% } else { %>
+                                <p>Forecast data unavailable</p>
+                            <% } %>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="right-col">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-chart-line"></i> Market Prices</h3>
+                            <a href="/<%= id %>/markets" class="view-all">View All <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                        <div class="prices-list">
+                            <% for(let i=0; i < Math.min(commodities.length, 4); i++) { %>
+                                <div class="price-item">
+                                    <span><%= commodities[i].name %></span>
+                                    <span class="price"><%= commodities[i].price %></span>
+                                    <span class="trend up"><%= commodities[i].change %></span>
+                                </div>
+                            <% } %>
+                        </div>
+                    </div> 
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Simplified Mobile menu toggle
+        const hamburger = document.querySelector('.hamburger');
+        if (hamburger) {
+            hamburger.addEventListener('click', function() {
+                document.querySelector('.nav-menu').classList.toggle('active');
+                const icon = this.querySelector('i');
+                icon.classList.toggle('fa-bars');
+                icon.classList.toggle('fa-times');
+            });
+        }
+    </script>
+</body>
+</html>

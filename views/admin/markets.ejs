@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Market Prices - FarmAssist Admin</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Shared Upload Styles */
+        .upload-container {
+            background: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            border: 3px dashed #3498db; /* Blue theme for Market */
+            text-align: center;
+            transition: all 0.3s ease;
+            margin-bottom: 30px;
+        }
+        .upload-container:hover {
+            background: #f0f7ff;
+            border-color: #2980b9;
+        }
+        .file-input-label {
+            background: #3498db;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            display: inline-block;
+            margin-top: 15px;
+            font-weight: 600;
+        }
+        #csvFile { display: none; }
+        .data-preview { margin-top: 30px; display: none; }
+        .publish-btn {
+            background: #2ecc71;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .publish-btn:hover { background: #27ae60; }
+        .publish-btn:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+        }
+
+        /* Trend Color Logic */
+        .trend-up { color: #2ecc71; font-weight: bold; }
+        .trend-down { color: #e74c3c; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <nav class="navbar admin-nav">
+        <div class="nav-container">
+            <a href="http://localhost:3000/admin" class="logo">
+                <i class="fas fa-leaf"></i>
+                <span>FarmAssist Admin</span>
+            </a>
+            <div class="nav-user">
+             
+                <div class="user-profile">
+                    <img src="https://randomuser.me/api/portraits/men/1.jpg" alt="Admin">
+                    <span>Admin</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <aside class="admin-sidebar">
+            <ul class="sidebar-menu">
+                <li>
+                    <a href="http://localhost:3000/admin/dashboard">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="http://localhost:3000/admin/users">
+                        <i class="fas fa-users"></i>
+                        <span>Users</span>
+                       
+                    </a>
+                </li>
+                 <!--<li class="active">
+                    <a href="http://localhost:3000/admin/crops">
+                        <i class="fas fa-seedling"></i>
+                        <span>Crops</span>
+                    </a>
+                </li>-->
+                <li>
+                    <a href="http://localhost:3000/admin/markets">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Market Prices</span>
+                    </a>
+                </li>
+              
+                <li>
+                    <a href="http://localhost:3000/admin/feedback">
+                        <i class="fas fa-comment"></i>
+                        <span>Feedback</span>
+                  
+                    </a>
+                </li>
+                <li class="logout">
+                    <a href="http://localhost:3000/logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <main class="dashboard-main">
+            <div class="admin-table-container active">
+                <h3><i class="fas fa-chart-line"></i> Bulk Market Price Update</h3>
+                <p>Upload your daily market CSV to update prices across all local mandis and APMCs.</p>
+                <p>format:- name(crop Name) | price | change | trend</p>
+                <hr style="margin: 20px 0; border: 0; border-top: 1px solid #eee;">
+
+                <div class="upload-container" id="dropZone">
+                    <i class="fas fa-file-invoice-dollar fa-4x" style="color: #3498db;"></i>
+                    <p style="font-size: 1.2rem; margin-top: 15px;">Drop daily price CSV here</p>
+                    <label for="csvFile" class="file-input-label">Browse Files</label>
+                    <input type="file" id="csvFile" accept=".csv">
+                    <p style="font-size: 0.8rem; color: #888; margin-top: 10px;">Format: Crop, Market, Price, Trend, Date</p>
+                </div>
+
+                <div class="data-preview" id="previewSection">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h3>Confirm Market Updates</h3>
+                        <button class="publish-btn" id="publishBtn" onclick="publishMarketPrices()">
+                            <i class="fas fa-cloud-upload-alt"></i> Sync with Live Market
+                        </button>
+                    </div>
+
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Crop</th>
+                                <th>Market</th>
+                                <th>Price (₹)</th>
+                                <th>Trend (%)</th>
+                                <th>Update Date</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="marketTableBody">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 FarmAssist. All rights reserved. | Market Control Panel</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const fileInput = document.getElementById('csvFile');
+        const previewSection = document.getElementById('previewSection');
+        const tableBody = document.getElementById('marketTableBody');
+
+        fileInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    processMarketCSV(event.target.result);
+                };
+                reader.readAsText(file);
+            }
+        });
+
+        function processMarketCSV(data) {
+            const rows = data.split('\n').slice(1); // Skip header row
+            tableBody.innerHTML = '';
+            
+            rows.forEach(row => {
+                if (row.trim()) {
+                    const cols = row.split(',');
+                    const trendValue = cols[3] || '0';
+                    const trendClass = trendValue.includes('+') ? 'trend-up' : trendValue.includes('-') ? 'trend-down' : '';
+                    const trendIcon = trendValue.includes('+') ? 'fa-arrow-up' : trendValue.includes('-') ? 'fa-arrow-down' : 'fa-minus';
+
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td><strong>${cols[0]}</strong></td>
+                        <td>${cols[1]}</td>
+                        <td>₹${cols[2]}</td>
+                        <td class="${trendClass}"><i class="fas ${trendIcon}"></i> ${trendValue}</td>
+                        <td>${cols[4]}</td>
+                        <td>
+                            <button class="btn-delete" onclick="this.closest('tr').remove()">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    `;
+                    tableBody.appendChild(tr);
+                }
+            });
+            previewSection.style.display = 'block';
+            previewSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // ---- ONLY THIS FUNCTION CHANGED ----
+       async function publishMarketPrices() {
+    const fileInput = document.getElementById('csvFile');
+    const file = fileInput.files[0];
+    
+    if (!file) {
+        alert("Please select a CSV file first.");
+        return;
+    }
+
+    const publishBtn = document.getElementById('publishBtn');
+    publishBtn.disabled = true;
+    publishBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Syncing...';
+
+    const formData = new FormData();
+    formData.append('csvFile', file); // 'csvFile' must match upload.single('csvFile')
+
+    try {
+        const response = await fetch('/admin/markets', {
+            method: 'POST',
+            body: formData
+            // CRITICAL: Do NOT set headers: { 'Content-Type': '...' }
+        });
+
+        const result = await response.json();
+
+        if (response.ok) {
+            alert("✅ " + result.message);
+            // Refresh preview or clear
+            document.getElementById('previewSection').style.display = 'none';
+            fileInput.value = '';
+        } else {
+            alert("❌ Server Error: " + (result.error || "Unknown error"));
+        }
+    } catch (err) {
+        console.error("Fetch Error:", err);
+        alert("❌ Network Error: Could not connect to the server. Check if your Node server is running on port 3000.");
+    } finally {
+        publishBtn.disabled = false;
+        publishBtn.innerHTML = '<i class="fas fa-cloud-upload-alt"></i> Sync with Live Market';
+    }
+}
+        // ---- END OF CHANGE ----
+    </script>
+</body>
+</html>

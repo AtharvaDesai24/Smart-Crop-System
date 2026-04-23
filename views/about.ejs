@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - FarmAssist</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="about.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="http://localhost:3000/home" class="logo">
+                <i class="fas fa-leaf"></i>
+                <span>FarmAssist</span>
+            </a>
+            
+           <ul class="nav-menu">
+    <li><a href="/home">Home</a></li>
+    <li><a href="/about">About</a></li>
+    <li><a href="/faq">FAQ</a></li>
+    <% if (currUser) { %>
+        <li><a href="/<%= currUser._id %>/dashboard">Dashboard</a></li>
+        <li><a href="/logout">Logout</a></li>
+    <% } else { %>
+        <li><a href="/login" class="login-btn">Login <i class="fas fa-arrow-right"></i></a></li>
+    <% } %>
+</ul>
+            <div class="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <span class="hero-badge">Who We Are</span>
+            <h1>About <span class="highlight">FarmAssist</span></h1>
+            <p>Empowering farmers with technology for a sustainable and profitable future</p>
+        </div>
+    </section>
+
+    <!-- Our Story Section -->
+    <section class="about-section">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1073&q=80" alt="Farmers working in field">
+                </div>
+                <div class="about-content">
+                    <span class="section-badge">Our Story</span>
+                    <h2>Empowering Farmers with <span class="highlight">Technology</span></h2>
+                    <p class="lead-text">Founded in 2020, FarmAssist began with a simple vision: to bridge the gap between traditional farming and modern technology.</p>
+                    
+                    <p>Agriculture is the backbone of our nation, yet farmers often lack access to timely information that could significantly improve their yields and profits. FarmAssist was created to change this reality. We believe that every farmer, regardless of the size of their land or their location, deserves access to tools and information that can help them make better decisions.</p>
+                    
+                    <p>Our platform combines real-time weather data and market prices to provide farmers with actionable insights. By understanding weather patterns, farmers can plan their sowing and harvesting more effectively. By tracking market prices, they can decide when and where to sell their produce for the best returns.</p>
+                    
+                    <p>What sets FarmAssist apart is our commitment to simplicity and accessibility. We've designed our platform to be easy to use, even for farmers who are not tech-savvy. Our information is presented in clear, simple language, and we're constantly working to add new features that address the real needs of farmers.</p>
+                    
+                    <p>Today, we are proud to serve the farming community with reliable information that helps them navigate the challenges of modern agriculture. We work closely with agricultural experts and local farming communities to ensure our insights are relevant and practical.</p>
+                    
+                    <p>Looking ahead, we aim to expand our reach to more regions and add new features like soil health monitoring and pest prediction. Our ultimate goal is to create a comprehensive platform that supports farmers throughout their entire farming journey - from planning to harvest to selling.</p>
+                    
+                    <p>We believe that technology should not be a luxury but a tool that every farmer can use to improve their livelihood. This belief drives everything we do at FarmAssist. We're not just building a product; we're building a community of empowered farmers who can thrive in an ever-changing world.</p>
+                    
+                    <div class="about-features">
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>100% Data-Driven Insights</span>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Farmer Support Team</span>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>24/7 Farmer Assistance</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission Vision Values (Pure Theory) -->
+    <section class="mission-vision">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">What Drives Us</span>
+                <h2>Our <span class="highlight">Core Philosophy</span></h2>
+                <p>The principles that guide everything we do at FarmAssist</p>
+            </div>
+            <div class="mv-grid">
+                <div class="mv-card">
+                    <div class="mv-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3>Our Mission</h3>
+                    <p>To democratize agricultural technology and empower farmers with data-driven insights that increase productivity, reduce waste, and promote sustainable farming practices. We strive to make advanced farming knowledge accessible to every farmer, regardless of their scale or location, helping them achieve better yields and higher profits while protecting the environment for future generations.</p>
+                </div>
+                <div class="mv-card">
+                    <div class="mv-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3>Our Vision</h3>
+                    <p>A world where every farmer has access to the technology and information needed to thrive in a changing climate and competitive market. We envision agricultural communities that are resilient, prosperous, and sustainable, where traditional farming wisdom combines with modern technology to create a food-secure future for all.</p>
+                </div>
+                <div class="mv-card">
+                    <div class="mv-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Our Values</h3>
+                    <p>Innovation drives us to constantly improve our platform. Sustainability guides our recommendations to protect the land for future generations. Community reminds us that we're stronger together, and we actively listen to farmer feedback. Transparency means we're honest about our data sources and recommendations. These values shape every decision we make at FarmAssist.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+         <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <i class="fas fa-leaf"></i>
+                        <span>FarmAssist</span>
+                    </div>
+                    <p>Empowering farmers with technology for a sustainable future.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+    <h4>Quick Links</h4>
+    <ul>
+        <li><a href="/about">About Us</a></li>
+        <li><a href="/faq">FAQ</a></li>
+        
+        <% if (currUser) { %>
+            <li><a href="/<%= currUser._id %>/feedback">Feedback</a></li>
+        <% } else { %>
+            <li><a href="/login">Feedback (Login Required)</a></li>
+        <% } %>
+        
+        <li><a href="#">Privacy Policy</a></li>
+    </ul>
+</div>
+                <div class="footer-section">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#">Weather Updates</a></li>
+                        <li><a href="#">Crop Advisory</a></li>
+                        <li><a href="#">Market Prices</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-phone"></i> 8767734130</li>
+                        <li><i class="fas fa-envelope"></i> deshpandet101@gmail.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Agricultural Hub, MMCOE</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 FarmAssist. All rights reserved. | Made with <i class="fas fa-heart"></i> for farmers</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.querySelector('.hamburger').addEventListener('click', function() {
+            document.querySelector('.nav-menu').classList.toggle('active');
+            const icon = this.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+
+        document.addEventListener('click', function(event) {
+            const navMenu = document.querySelector('.nav-menu');
+            const hamburger = document.querySelector('.hamburger');
+            if (!event.target.closest('.nav-container') && navMenu.classList.contains('active')) {
+                navMenu.classList.remove('active');
+                const icon = hamburger.querySelector('i');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+    </script>
+</body>
+</html>

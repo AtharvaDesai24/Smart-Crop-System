@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback - FarmAssist Admin</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar admin-nav">
+        <div class="nav-container">
+            <a href="http://localhost:3000/admin" class="logo">
+                <i class="fas fa-leaf"></i>
+                <span>FarmAssist Admin</span>
+            </a>
+            
+            <div class="nav-user">
+               
+               
+                <div class="user-profile">
+                    <img src="https://randomuser.me/api/portraits/men/1.jpg" alt="Admin">
+                    <span>Admin</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <aside class="admin-sidebar">
+            <ul class="sidebar-menu">
+                <li>
+                    <a href="http://localhost:3000/admin/dashboard">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="http://localhost:3000/admin/users">
+                        <i class="fas fa-users"></i>
+                        <span>Users</span>
+                        
+                    </a>
+                </li>
+                   <!--<li class="active">
+                    <a href="http://localhost:3000/admin/crops">
+                        <i class="fas fa-seedling"></i>
+                        <span>Crops</span>
+                    </a>
+                </li>-->
+                <li>
+                    <a href="http://localhost:3000/admin/markets">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Market Prices</span>
+                    </a>
+                </li>
+            
+                <li class="active">
+                    <a href="http://localhost:3000/admin/feedback">
+                        <i class="fas fa-comment"></i>
+                        <span>Feedback</span>
+                        
+                    </a>
+                </li>
+                
+                <li class="logout">
+                    <a href="http://localhost:3000/logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <main class="dashboard-main">
+            <div class="admin-table-container active" style="display: block;">
+                <h3><i class="fas fa-star"></i> User Feedback&nbsp; (<%= totalFeedbacks %>&nbsp;Responses)</h3>
+                
+                <table class="admin-table" id="feedbackTable">
+                    <thead>
+                        <tr>
+                            <th>User</th>
+                            <th>Rating</th>
+                            <th>Feedback</th>
+                            <th>Service</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% for(let feedback of feedbacks){ %>
+                        <tr>
+                             <form action="/admin/feedback?_method=DELETE" method="post">
+                            <td><%= feedback.userName %></td>
+                           
+                             <td><% for(let i=0;i<feedback.rating;i++){ %>⭐<% } %></td>
+                            <td><%= feedback.msg %></td>
+                            <td><%= feedback.service %></td>
+                            <td><%= feedback.formattedDate %></td>
+                             <input type="text" name="id" value="<%= feedback.id %>" hidden>
+                            <td class="admin-actions">
+                                <button class="btn-delete" type="submit"><i class="fas fa-times"></i> Reject</button>
+                            </td>
+                            </form>
+                        </tr>
+                        <% } %>
+                        
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <i class="fas fa-leaf"></i>
+                        <span>FarmAssist</span>
+                    </div>
+                    <p>Empowering farmers with technology for a sustainable future.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="http://localhost:3000/home">Home</a></li>
+                        <li><a href="http://localhost:3000/about">About Us</a></li>
+                        <li><a href="http://localhost:3000/feedback">Feedback</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-phone"></i> 8767734130</li>
+                        <li><i class="fas fa-envelope"></i> deshpandet101@gmail.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 FarmAssist. All rights reserved. | Made with <i class="fas fa-heart"></i> for farmers</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Feedback Functions
+        
+
+        // Global search functionality
+        document.getElementById('globalSearch')?.addEventListener('keyup', function(e) {
+            if(e.key === 'Enter') {
+                alert(`🔍 Searching for: ${this.value}`);
+            }
+        });
+    </script>
+</body>
+</html>

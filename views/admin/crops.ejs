@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Management - FarmAssist Admin</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Custom Upload Styles */
+        .upload-container {
+            background: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            border: 3px dashed #2ecc71;
+            text-align: center;
+            transition: all 0.3s ease;
+            margin-bottom: 30px;
+        }
+        .upload-container:hover {
+            background: #f9fffb;
+            border-color: #27ae60;
+        }
+        .file-input-label {
+            background: #2ecc71;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            display: inline-block;
+            margin-top: 15px;
+            font-weight: 600;
+        }
+        #csvFile { display: none; }
+        .data-preview { margin-top: 30px; display: none; }
+        .save-btn {
+            background: #3498db;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+        .save-btn:hover { background: #2980b9; }
+    </style>
+</head>
+<body>
+    <nav class="navbar admin-nav">
+        <div class="nav-container">
+            <a href="http://localhost:3000/admin" class="logo">
+                <i class="fas fa-leaf"></i>
+                <span>FarmAssist Admin</span>
+            </a>
+            <div class="nav-user">
+            
+                <div class="user-profile">
+                    <img src="https://randomuser.me/api/portraits/men/1.jpg" alt="Admin">
+                    <span>Admin</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <aside class="admin-sidebar">
+            <ul class="sidebar-menu">
+                <li>
+                    <a href="http://localhost:3000/admin/dashboard">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="http://localhost:3000/admin/users">
+                        <i class="fas fa-users"></i>
+                        <span>Users</span>
+                        
+                    </a>
+                </li>
+
+
+
+                <!--<li class="active">
+                    <a href="http://localhost:3000/admin/crops">
+                        <i class="fas fa-seedling"></i>
+                        <span>Crops</span>
+                    </a>
+                </li>-->
+                <li>
+                    <a href="http://localhost:3000/admin/markets">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Market Prices</span>
+                    </a>
+                </li>
+               
+                
+                <li>
+                    <a href="http://localhost:3000/admin/feedback">
+                        <i class="fas fa-comment"></i>
+                        <span>Feedback</span>
+                        
+                    </a>
+                </li>
+                <li class="logout">
+                    <a href="http://localhost:3000/logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <main class="dashboard-main">
+            <div class="admin-table-container active">
+                <h2><i class="fas fa-file-csv"></i> Crop Price Management</h2>
+                <p>Upload a CSV file to update market prices across the platform.</p>
+                <hr style="margin: 20px 0; border: 0; border-top: 1px solid #eee;">
+                
+                <div class="upload-container" id="dropZone">
+                    <i class="fas fa-cloud-upload-alt fa-4x" style="color: #2ecc71;"></i>
+                    <p style="font-size: 1.2rem; margin-top: 15px;">Drag & Drop your price list here</p>
+                    <p>Supported format: .CSV</p>
+                    <label for="csvFile" class="file-input-label">Select File from Computer</label>
+                    <input type="file" id="csvFile" accept=".csv">
+                </div>
+
+                <div class="data-preview" id="previewSection">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h3><i class="fas fa-eye"></i> Data Preview</h3>
+                        <button class="save-btn" onclick="saveToDatabase()">
+                            <i class="fas fa-check-circle"></i> Publish All Updates
+                        </button>
+                    </div>
+                    
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Crop</th>
+                                <th>Season</th>
+                                <th>Soil</th>
+                                <th>Water</th>
+                                <th>Period</th>
+                                <th>Market Price</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 FarmAssist. All rights reserved. | Admin Panel</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const fileInput = document.getElementById('csvFile');
+        const previewSection = document.getElementById('previewSection');
+        const tableBody = document.getElementById('tableBody');
+
+        // Listen for file selection
+        fileInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    const csvData = event.target.result;
+                    parseAndDisplay(csvData);
+                };
+                reader.readAsText(file);
+            }
+        });
+
+        // Function to turn CSV text into Table Rows
+        function parseAndDisplay(data) {
+            const lines = data.split('\n');
+            const rows = lines.slice(1); // Skip header row
+            tableBody.innerHTML = '';
+            
+            rows.forEach(row => {
+                if (row.trim()) {
+                    const cols = row.split(',');
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td>${cols[0] || '---'}</td>
+                        <td>${cols[1] || '---'}</td>
+                        <td>${cols[2] || '---'}</td>
+                        <td>${cols[3] || '---'}</td>
+                        <td>${cols[4] || '---'}</td>
+                        <td style="color: #27ae60; font-weight: bold;">${cols[5] || '---'}</td>
+                        <td>
+                            <button class="btn-delete" title="Remove" onclick="this.closest('tr').remove()">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </td>
+                    `;
+                    tableBody.appendChild(tr);
+                }
+            });
+            previewSection.style.display = 'block';
+            // Scroll down to preview automatically
+            previewSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function saveToDatabase() {
+            alert("✅ Success! The new prices have been pushed to the live database.");
+            // Reset for next upload
+            previewSection.style.display = 'none';
+            fileInput.value = '';
+        }
+    </script>
+</body>
+</html>

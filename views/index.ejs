@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FarmAssist - Smart Farming Advisory System</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* === Crop Price Ticker === */
+        .crop-ticker-section {
+            background: #f5f7f2;
+            border-top: 2px solid #dde8d5;
+            border-bottom: 2px solid #dde8d5;
+            overflow: hidden;
+            position: relative;
+            z-index: 10;
+        }
+
+        .ticker-header-bar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 20px 6px;
+        }
+
+        .live-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #3B6D11;
+            display: inline-block;
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .ticker-label {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #3B6D11;
+        }
+
+        .ticker-hint {
+            font-size: 11px;
+            color: #999;
+            margin-left: auto;
+        }
+
+        .ticker-track-outer {
+            overflow: hidden;
+            padding: 6px 0 16px;
+            min-height: 110px;
+        }
+
+        .ticker-track {
+            display: flex;
+            gap: 14px;
+            width: max-content;
+            padding: 0 14px;
+            animation: scrollTicker 40s linear infinite;
+        }
+
+        .ticker-track:hover {
+            animation-play-state: paused;
+        }
+
+        @keyframes scrollTicker {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .crop-card {
+            background: #ffffff;
+            border: 1px solid #dde8d5;
+            border-radius: 12px;
+            padding: 12px 18px;
+            min-width: 160px;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+            cursor: default;
+        }
+
+        .crop-card:hover {
+            border-color: #3B6D11;
+            box-shadow: 0 2px 10px rgba(59,109,17,0.12);
+        }
+
+        .crop-card .crop-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: #222;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .crop-card .crop-icon {
+            font-size: 16px;
+        }
+
+        .crop-card .crop-price {
+            font-size: 20px;
+            font-weight: 700;
+            color: #111;
+            margin-top: 2px;
+        }
+
+        .crop-card .crop-unit {
+            font-size: 11px;
+            color: #888;
+        }
+
+        .crop-card .crop-change {
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 2px;
+        }
+
+        .crop-card .crop-change.up { color: #3B6D11; }
+        .crop-card .crop-change.down { color: #A32D2D; }
+        .weather-widget {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 1s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="http://localhost:3000/home" class="logo">
+                <i class="fas fa-leaf"></i>
+                <span>FarmAssist</span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="/home">Home</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/faq">FAQ</a></li>
+                <% if (currUser) { %>
+                    <li><a href="/<%= currUser._id %>/dashboard">Dashboard</a></li>
+                    <li><a href="/logout">Logout</a></li>
+                <% } else { %>
+                    <li><a href="/login" class="login-btn">Login <i class="fas fa-arrow-right"></i></a></li>
+                <% } %>
+            </ul>
+            <div class="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!--Temp-->
+ <div id="weather-widget" class="weather-widget" style="margin-bottom: 15px; font-weight: 600; color: #3B6D11;">
+    <i class="fas fa-location-dot"></i> <span id="location-name">Detecting location...</span> 
+    <span id="current-temp" style="margin-left: 10px; background: #fff; padding: 4px 10px; border-radius: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">--°C</span>
+</div>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <span class="hero-badge">Welcome to Future of Farming</span>
+            <h1 class="hero-title">Smart Farming <span class="highlight">Advisory</span> System</h1>
+            <p class="hero-subtitle">Get real-time weather insights, intelligent crop suggestions, and market prices to maximize your agricultural productivity.</p>
+            <div class="hero-buttons">
+                <a href="http://localhost:3000/login" class="btn btn-primary">Get Started <i class="fas fa-rocket"></i></a>
+                <a href="#features" class="btn btn-outline">Learn More <i class="fas fa-play"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ✅ Crop Price Ticker -->
+    <section class="crop-ticker-section">
+        <div class="ticker-header-bar">
+            <span class="live-indicator"></span>
+            <span class="ticker-label">Live Market Prices</span>
+            <span class="ticker-hint">Hover to pause</span>
+        </div>
+        <div class="ticker-track-outer">
+            <div class="ticker-track" id="cropTicker"></div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Why Choose Us</span>
+                <h2>Smart Solutions for <span class="highlight">Modern Farming</span></h2>
+                <p>Leverage technology to make informed decisions and increase your crop yield</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon weather-icon">
+                        <i class="fas fa-cloud-sun"></i>
+                    </div>
+                    <h3>Weather Insights</h3>
+                    <p>Real-time climate data and forecasts tailored for agricultural planning</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> Temperature tracking</li>
+                        <li><i class="fas fa-check"></i> Humidity monitoring</li>
+                        <li><i class="fas fa-check"></i> Rainfall prediction</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon crop-icon">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <h3>Crop Suggestions</h3>
+                    <p>Recommendations based on weather and soil conditions</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> Seasonal guidance</li>
+                        <li><i class="fas fa-check"></i> Soil compatibility</li>
+                        <li><i class="fas fa-check"></i> Yield optimization</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon market-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Market Prices</h3>
+                    <p>Live market rates to help you get the best value for your produce</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> Price alerts</li>
+                        <li><i class="fas fa-check"></i> Market trends</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to Transform Your Farming?</h2>
+                <p>Join thousands of farmers who are already using FarmAssist to improve their productivity</p>
+                <a href="http://localhost:3000/login" class="btn btn-primary btn-large">Start Your Journey <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <i class="fas fa-leaf"></i>
+                        <span>FarmAssist</span>
+                    </div>
+                    <p>Empowering farmers with technology for a sustainable future.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="/about">About Us</a></li>
+                        <li><a href="/faq">FAQ</a></li>
+                        <% if (currUser) { %>
+                            <li><a href="/<%= currUser._id %>/feedback">Feedback</a></li>
+                        <% } else { %>
+                            <li><a href="/login">Feedback (Login Required)</a></li>
+                        <% } %>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#">Weather Updates</a></li>
+                        <li><a href="#">Crop Advisory</a></li>
+                        <li><a href="#">Market Prices</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-phone"></i> 8767734130</li>
+                        <li><i class="fas fa-envelope"></i> deshpandet101@gmail.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Agricultural Hub, MMCOE</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 FarmAssist. All rights reserved. | Made with <i class="fas fa-heart"></i> for farmers</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Navbar hamburger script -->
+    <script>
+        document.querySelector('.hamburger').addEventListener('click', function () {
+            document.querySelector('.nav-menu').classList.toggle('active');
+            const icon = this.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+
+        document.addEventListener('click', function (event) {
+            const navMenu = document.querySelector('.nav-menu');
+            const hamburger = document.querySelector('.hamburger');
+            if (!event.target.closest('.nav-container') && navMenu.classList.contains('active')) {
+                navMenu.classList.remove('active');
+                const icon = hamburger.querySelector('i');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+    </script>
+
+    <!-- ✅ Crop Ticker Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+         const cropData = <%- JSON.stringify(commodities) %>;
+
+            const ticker = document.getElementById('cropTicker');
+            if (!ticker) return;
+
+            // Duplicate for seamless infinite loop
+            const all = [...cropData, ...cropData];
+
+            ticker.innerHTML = all.map(c => {
+                const up = c.change >= 0;
+                return `
+                    <div class="crop-card">
+                        <div class="crop-name">
+                           
+                            ${c.name}
+                        </div>
+                        <div class="crop-price">${c.price}</div>
+                       
+                       
+                    </div>`;
+            }).join('');
+        });
+    </script>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const tempDisplay = document.getElementById('current-temp');
+        const locationDisplay = document.getElementById('location-name');
+
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(async (position) => {
+                const lat = position.coords.latitude;
+                const lon = position.coords.longitude;
+
+                try {
+                    // 1. Fetch Temperature from Open-Meteo
+                    const weatherRes = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true`);
+                    const weatherData = await weatherRes.json();
+                    
+                    // 2. Fetch City Name using Reverse Geocoding (BigDataCloud - Free/No Key)
+                    const geoRes = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=en`);
+                    const geoData = await geoRes.json();
+
+                    // Update UI
+                    const temp = Math.round(weatherData.current_weather.temperature);
+                    tempDisplay.innerHTML = `<i class="fas fa-temperature-high"></i> ${temp}°C`;
+                    locationDisplay.innerText = geoData.city || geoData.locality || "Your Farm";
+                    
+                } catch (error) {
+                    console.error("Weather fetch failed:", error);
+                    locationDisplay.innerText = "Weather unavailable";
+                }
+            }, (error) => {
+                locationDisplay.innerText = "Location access denied";
+                console.warn("User denied geolocation");
+            });
+        } else {
+            locationDisplay.innerText = "Browser doesn't support Geolocation";
+        }
+    });
+</script>
+
+</body>
+</html>

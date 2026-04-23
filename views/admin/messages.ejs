@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Messages - FarmAssist Admin</title>
+     <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Admin Navbar -->
+        <nav class="navbar admin-nav">
+        <div class="nav-container">
+            <a href="http://localhost:3000/admin" class="logo">
+                <i class="fas fa-leaf"></i>
+                <span>FarmAssist Admin</span>
+            </a>
+           
+            <div class="nav-user">
+                <div class="user-profile">
+                    <img src="https://randomuser.me/api/portraits/men/1.jpg" alt="Admin">
+                    <span>Admin</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- Admin Container -->
+    <div class="dashboard-container">
+        <!-- Admin Sidebar -->
+          <aside class="admin-sidebar">
+            <ul class="sidebar-menu">
+                <li class="active">
+                    <a href="http://localhost:3000/admin/dashboard">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="http://localhost:3000/admin/users">
+                        <i class="fas fa-users"></i>
+                        <span>Users</span>
+                        
+                    </a>
+                </li>
+                <!--<li class="active">
+                    <a href="http://localhost:3000/admin/crops">
+                        <i class="fas fa-seedling"></i>
+                        <span>Crops</span>
+                    </a>
+                </li>-->
+                <li>
+                    <a href="http://localhost:3000/admin/markets">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Market Prices</span>
+                    </a>
+                </li>
+                
+                <li>
+                    <a href="http://localhost:3000/admin/feedback">
+                        <i class="fas fa-comment"></i>
+                        <span>Feedback</span>
+                        
+                    </a>
+                </li>
+             
+                <li class="logout">
+                    <a href="http://localhost:3000/logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <div class="admin-table-container active" style="display: block;">
+                <h3><i class="fas fa-envelope"></i> Contact Messages</h3>
+                
+                <div class="filter-section">
+                    <div class="filter-group">
+                        <label>Status:</label>
+                        <select id="messageFilter" onchange="filterMessages(this.value)">
+                            <option>All Messages</option>
+                            <option>Unread</option>
+                            <option>Read</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="messagesList">
+                    <!-- Message 1 -->
+                    <div class="message-card unread">
+                        <div class="message-header">
+                            <span class="message-sender">Ramesh Kumar</span>
+                            <span class="message-date">2024-03-11 10:30 AM</span>
+                        </div>
+                        <div class="message-subject"><strong>Subject:</strong> Query about wheat seeds</div>
+                        <div class="message-content">
+                            I need information about high-yield wheat varieties for the upcoming season. Can you suggest some options suitable for loamy soil?
+                        </div>
+                        <div class="message-actions">
+                            <button class="btn-reply" onclick="replyToMessage(this)"><i class="fas fa-reply"></i> Reply</button>
+                            <button class="btn-mark-read" onclick="markAsRead(this)"><i class="fas fa-check"></i> Mark as Read</button>
+                        </div>
+                    </div>
+
+                    <!-- Message 2 -->
+                    <div class="message-card unread">
+                        <div class="message-header">
+                            <span class="message-sender">Priya Sharma</span>
+                            <span class="message-date">2024-03-11 09:15 AM</span>
+                        </div>
+                        <div class="message-subject"><strong>Subject:</strong> Market price update</div>
+                        <div class="message-content">
+                            The market prices shown for cotton seem outdated. Please update them for this week. The current rates in our local mandi are higher.
+                        </div>
+                        <div class="message-actions">
+                            <button class="btn-reply" onclick="replyToMessage(this)"><i class="fas fa-reply"></i> Reply</button>
+                            <button class="btn-mark-read" onclick="markAsRead(this)"><i class="fas fa-check"></i> Mark as Read</button>
+                        </div>
+                    </div>
+
+                    <!-- Message 3 -->
+                    <div class="message-card">
+                        <div class="message-header">
+                            <span class="message-sender">Suresh Patel</span>
+                            <span class="message-date">2024-03-10 04:45 PM</span>
+                        </div>
+                        <div class="message-subject"><strong>Subject:</strong> Technical support</div>
+                        <div class="message-content">
+                            I'm unable to login to my account. It says invalid password even after reset. Please help me recover my account.
+                        </div>
+                        <div class="message-actions">
+                            <button class="btn-reply" onclick="replyToMessage(this)"><i class="fas fa-reply"></i> Reply</button>
+                            <button class="btn-mark-read" onclick="markAsRead(this)"><i class="fas fa-check"></i> Mark as Read</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <i class="fas fa-leaf"></i>
+                        <span>FarmAssist</span>
+                    </div>
+                    <p>Empowering farmers with technology for a sustainable future.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                 <ul>
+                        <li><a href="http://localhost:3000/home">Home</a></li>
+                        <li><a href="http://localhost:3000/about">About Us</a></li>
+                       
+                        <li><a href="http://localhost:3000/feedback">Feedback</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-phone"></i> 8767734130</li>
+                        <li><i class="fas fa-envelope"></i> deshpandet101@gmail.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 FarmAssist. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function replyToMessage(button) {
+            const messageCard = button.closest('.message-card');
+            const sender = messageCard.querySelector('.message-sender').textContent;
+            const reply = prompt(`Reply to ${sender}:`);
+            
+            if(reply) {
+                alert(`✅ Reply sent to ${sender}`);
+                messageCard.classList.remove('unread');
+            }
+        }
+
+        function markAsRead(button) {
+            const messageCard = button.closest('.message-card');
+            messageCard.classList.remove('unread');
+            alert('✅ Message marked as read');
+        }
+
+        function filterMessages(status) {
+            const messages = document.querySelectorAll('.message-card');
+            messages.forEach(msg => {
+                if(status === 'All Messages') {
+                    msg.style.display = 'block';
+                } else if(status === 'Unread') {
+                    msg.style.display = msg.classList.contains('unread') ? 'block' : 'none';
+                } else if(status === 'Read') {
+                    msg.style.display = !msg.classList.contains('unread') ? 'block' : 'none';
+                }
+            });
+        }
+
+        // Global search
+        document.getElementById('globalSearch')?.addEventListener('keyup', function(e) {
+            if(e.key === 'Enter') {
+                alert(`🔍 Searching for: ${this.value}`);
+            }
+        });
+    </script>
+</body>
+</html>
